@@ -1,10 +1,121 @@
 generator client {
   provider = "prisma-client-js"
-  output   = "../src/generated/prisma"
-  previewFeatures = ["driverAdapters"]
 }
 
 datasource db {
   provider = "sqlite"
   url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  phone     String?
+  role      String   @default("OWNER") // "OWNER", "VET", or "ADMIN"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  clinic   Clinic? @relation(fields: [clinicId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  clinicId String?
+
+  petsOwned    Pet[]        @relation("PetOwner")
+  petsVetted   Pet[]        @relation("PetVet")
+  ordersPlaced Order[]
+  resetTokens  ResetToken[]
+}
+
+model ResetToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  userId String
+}
+
+model Clinic {
+  id      String  @id @default(cuid())
+  name    String
+  address String?
+  phone   String?
+
+  staff User[]
+  pets  Pet[]
+}
+
+model Pet {
+  id          String  @id @default(cuid())
+  name        String
+  photoKey    String?
+  description String?
+  species     String?
+  clinicName  String?
+  breed       String?
+  age         Int?
+  gender      String?
+  color       String?
+  isLost      Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  owner   User   @relation("PetOwner", fields: [ownerId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  ownerId String
+
+  vet   User?  @relation("PetVet", fields: [vetId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  vetId String?
+
+  clinic   Clinic? @relation(fields: [clinicId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  clinicId String?
+
+  documents Document[]
+  tag       Tag?
+}
+
+model Document {
+  id        String   @id @default(cuid())
+  fileName  String
+  fileKey   String   @unique
+  fileType  String
+  fileSize  Int
+  createdAt DateTime @default(now())
+
+  pet   Pet    @relation(fields: [petId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  petId String
+}
+
+model Tag {
+  id         String @id @default(cuid())
+  uniqueQrId String @unique
+  status     String @default("UNCLAIMED")
+
+  pet   Pet?   @relation(fields: [petId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  petId String? @unique
+
+  order   Order?  @relation(fields: [orderId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  orderId String?
+}
+
+model Order {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  total     Float?
+
+  placedBy   User   @relation(fields: [placedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  placedById String
+
+  tags Tag[]
+}
+
+model Product {
+  id          String  @id @default(cuid())
+  name        String
+  description String?
+  price       Float
+  imageKey    String?
+  sku         String  @unique
+  isAvailable Boolean @default(true)
 }

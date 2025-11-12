@@ -1,0 +1,49 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap");
+
+:root {
+  --font-primary: "Montserrat", sans-serif;
+  --font-secondary: "Open Sans", sans-serif;
+
+  --color-primary: #1ebec8;
+  --color-text-base: #333333;
+
+  --color-background: #ffffff;
+  --color-surface: #fafafa;
+  --color-border: #e0e0e0;
+  --color-text-muted: #757575;
+
+  --color-text-on-primary: #ffffff;
+  --color-text-on-dark: #ffffff;
+
+  --color-success: #4caf50;
+  --color-warning: #ffc107;
+  --color-error: #f44336;
+  --color-disabled: #bdbdbd;
+
+  --color-primary-hover: #199aa1;
+  --color-primary-active: #157b80;
+  --color-focus-ring: #26c4cf;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-secondary);
+  color: var(--color-text-base);
+  background-color: var(--color-background);
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-primary);
+  font-weight: 700;
+}

@@ -1,4 +1,4 @@
-import Hono from "hono";
+import { Hono } from "hono";
 import { authenticate } from "./auth";
 import { deleteCookie } from "hono/cookie";
 
