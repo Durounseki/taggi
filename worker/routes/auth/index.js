@@ -2,6 +2,8 @@ import { Hono } from "hono";
 import { sign, verify } from "hono/jwt";
 import { getCookie, setCookie, deleteCookie } from "hono/cookie";
 import { hashPassword, verifyPassword } from "./crypto.js";
+import { PrismaClient } from "@prisma/client";
+import { PrismaD1 } from "@prisma/adapter-d1";
 
 const app = new Hono();
 
@@ -89,7 +91,8 @@ app.get("/", authenticate, (c) => {
 
 app.post("/signup", async (c) => {
   try {
-    const prisma = c.env.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const { email, password } = await c.req.json();
     const hashedPassword = await hashPassword(password);
     const user = await prisma.user.create({
@@ -107,7 +110,8 @@ app.post("/signup", async (c) => {
 
 app.post("/login", async (c) => {
   try {
-    const prisma = c.env.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const { email, password } = await c.req.json();
 
     const user = await prisma.user.findUnique({
@@ -160,7 +164,8 @@ app.post("/logout", authenticate, (c) => {
 
 app.put("/password", authenticate, async (c) => {
   try {
-    const prisma = c.env.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const { oldPassword, newPassword } = await c.req.json();
     const userId = c.get("userId");
     const user = await prisma.user.findUnique({
@@ -189,7 +194,8 @@ app.put("/password", authenticate, async (c) => {
 
 app.post("/password-reset", async (c) => {
   try {
-    const prisma = c.env.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const { email } = await c.req.json();
     const user = await prisma.user.findUnique({
       where: { email },
@@ -226,7 +232,8 @@ app.post("/password-reset", async (c) => {
 
 app.post("/password-reset-confirm", async (c) => {
   try {
-    const prisma = c.env.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const { token, newPassword } = await c.req.json();
 
     const userId = await prisma.resetToken.findUnique({

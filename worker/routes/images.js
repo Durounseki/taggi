@@ -96,6 +96,7 @@ app.get("/:key", async (c) => {
 
 async function fetchOriginal(c, key) {
   try {
+    console.log(key);
     const file = await c.env.BUCKET.get(key);
     if (!file) {
       console.error("File not found");

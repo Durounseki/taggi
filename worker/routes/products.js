@@ -1,17 +1,18 @@
 import { Hono } from "hono";
+import { PrismaClient } from "@prisma/client";
+import { PrismaD1 } from "@prisma/adapter-d1";
 
 const app = new Hono();
 
 app.get("/", async (c) => {
   try {
-    console.log("Fetching products...");
-    const prisma = c.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const products = await prisma.product.findMany({
       orderBy: {
         price: "asc",
       },
     });
-    console.log("Products fetched:", products);
     return c.json(products);
   } catch (error) {
     console.error("Error fetching products:", error);
@@ -21,7 +22,8 @@ app.get("/", async (c) => {
 
 app.get("/:productId", async (c) => {
   try {
-    const prisma = c.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const productId = c.req.param("productId");
     const product = await prisma.product.findUnique({
       where: { id: productId },

@@ -1,6 +1,8 @@
 import { Hono } from "hono";
 import { authenticate } from "./auth";
 import { deleteCookie } from "hono/cookie";
+import { PrismaClient } from "@prisma/client";
+import { PrismaD1 } from "@prisma/adapter-d1";
 
 const app = new Hono();
 
@@ -12,7 +14,8 @@ app.get("/", async (c) => {
     return c.json({ error: "Forbidden" }, 403);
   }
   try {
-    const prisma = c.env.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const users = await prisma.user.findMany({
       select: { id: true, email: true, role: true },
     });
@@ -25,7 +28,8 @@ app.get("/", async (c) => {
 
 app.get("/me", async (c) => {
   try {
-    const prisma = c.env.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const userId = c.req.param("userId");
     const user = await prisma.user.findUnique({
       where: { id: userId },
@@ -43,7 +47,8 @@ app.get("/me", async (c) => {
 
 app.put("/me", async (c) => {
   try {
-    const prisma = c.env.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const userId = c.req.param("userId");
     const data = await c.req.json();
     const user = await prisma.user.update({
@@ -59,7 +64,8 @@ app.put("/me", async (c) => {
 
 app.delete("/me", async (c) => {
   try {
-    const prisma = c.env.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const userId = c.req.param("userId");
     await prisma.user.delete({
       where: { id: userId },

@@ -1,5 +1,7 @@
 import { Hono } from "hono";
 import { authenticate, authorize } from "./auth";
+import { PrismaClient } from "@prisma/client";
+import { PrismaD1 } from "@prisma/adapter-d1";
 
 const app = new Hono();
 
@@ -18,7 +20,8 @@ const checkOwnership = async (prisma, petId, userId) => {
 
 app.get("/", authenticate, async (c) => {
   try {
-    const prisma = c.env.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const userId = c.get("userId");
 
     const pets = await prisma.pet.findMany({
@@ -35,7 +38,8 @@ app.get("/", authenticate, async (c) => {
 
 app.get("/:petId", authorize, async (c) => {
   try {
-    const prisma = c.env.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const petId = c.req.param("petId");
     const userId = c.get("userId");
 
@@ -79,7 +83,8 @@ app.get("/:petId", authorize, async (c) => {
 
 app.post("/", authenticate, async (c) => {
   try {
-    const prisma = c.env.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const userId = c.get("userId");
     const {
       name,
@@ -121,7 +126,8 @@ app.post("/", authenticate, async (c) => {
 
 app.put("/:petId", authenticate, async (c) => {
   try {
-    const prisma = c.env.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const petId = c.req.param("petId");
     const userId = c.get("userId");
     const { ownerId, vetId, ...data } = await c.req.json();
@@ -145,7 +151,8 @@ app.put("/:petId", authenticate, async (c) => {
 
 app.delete("/:petId", authenticate, async (c) => {
   try {
-    const prisma = c.env.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const petId = c.req.param("petId");
     const userId = c.get("userId");
 
@@ -171,7 +178,8 @@ app.delete("/:petId", authenticate, async (c) => {
 
 app.get("/:petId/documents", authenticate, async (c) => {
   try {
-    const prisma = c.env.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const petId = c.req.param("petId");
     const userId = c.get("userId");
 
@@ -194,7 +202,8 @@ app.get("/:petId/documents", authenticate, async (c) => {
 
 app.post("/:petId/documents", authenticate, async (c) => {
   try {
-    const prisma = c.env.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const petId = c.req.param("petId");
     const userId = c.get("userId");
     const bucket = c.env.BUCKET;
@@ -245,7 +254,8 @@ app.post("/:petId/documents", authenticate, async (c) => {
 
 app.get("/:petId/documents/:documentId", authenticate, async (c) => {
   try {
-    const prisma = c.env.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const bucket = c.env.BUCKET;
     const userId = c.get("userId");
     const { petId, documentId } = c.req.param();
@@ -288,7 +298,8 @@ app.get("/:petId/documents/:documentId", authenticate, async (c) => {
 
 app.delete("/:petId/documents/:documentId", authenticate, async (c) => {
   try {
-    const prisma = c.env.get("prisma");
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
     const bucket = c.env.BUCKET;
     const userId = c.get("userId");
     const { petId, documentId } = c.req.param();
