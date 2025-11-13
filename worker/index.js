@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import authRoutes from "./routes/auth";
 import petRoutes from "./routes/pets.js";
 import userRoutes from "./routes/users.js";
 import imageRoutes from "./routes/images.js";
@@ -7,6 +8,7 @@ import dbRoutes from "./utils/seed.js";
 
 const app = new Hono();
 
+app.route("/api/auth", authRoutes);
 app.route("/api/users", userRoutes);
 app.route("/api/pets", petRoutes);
 app.route("/api/images", imageRoutes);

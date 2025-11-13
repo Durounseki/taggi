@@ -15,6 +15,14 @@ function Carousel({ slides, to = "" }) {
         pagination={{ clickable: true }}
         slidesPerView={"auto"}
         spaceBetween={36}
+        breakpoints={{
+          600: {
+            centeredSlides: false,
+          },
+          0: {
+            centeredSlides: true,
+          },
+        }}
         className={styles.carousel}
       >
         {slides.map((slide, index) => (

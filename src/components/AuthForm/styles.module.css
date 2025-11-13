@@ -1,0 +1,91 @@
+.authContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 1rem;
+  min-height: 60vh;
+  background-color: var(--color-surface);
+}
+
+.authCard {
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--color-background);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(18, 25, 38, 0.1);
+  padding: 2rem;
+  border: 1px solid var(--color-border);
+}
+
+.authTitle {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-text-base);
+  text-align: center;
+}
+
+.authForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-base);
+  margin-bottom: 0.3rem;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.input {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  color: var(--color-text-base);
+  transition: border-color 0.2s;
+  background-color: var(--color-surface);
+}
+
+.input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-focus-ring);
+  background-color: var(--color-background);
+}
+
+.errorMessage {
+  color: var(--color-error);
+  font-weight: 400;
+  text-align: center;
+}
+
+.footerContent {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.footerContent a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+.footerContent a:hover {
+  text-decoration: underline;
+}

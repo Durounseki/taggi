@@ -43,9 +43,7 @@
   text-decoration: none;
   color: inherit;
 }
-.slideContainer > * {
-  max-width: 300px;
-}
+
 .slideContainer h3 {
   flex: 1;
   font-size: medium;
@@ -59,6 +57,7 @@
   object-fit: contain;
   border-radius: 12px;
   overflow: hidden;
+  box-shadow: 2px 2px 3px #77777755;
 }
 .slideContainer p {
   font-weight: bold;
@@ -66,4 +65,15 @@
 :global(.swiper-slide) {
   height: auto;
   max-width: 250px;
+}
+:global(.swiper-button-prev),
+:global(.swiper-button-next) {
+  color: var(--color-secondary);
+  width: 20px;
+}
+
+@media (max-width: 600px) {
+  .carouselContainer {
+    margin-block: 1rem;
+  }
 }

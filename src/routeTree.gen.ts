@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ProductosRouteImport } from './routes/productos'
+import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as IniciarSesionRouteImport } from './routes/iniciar-sesion'
 import { Route as DevButtonsRouteImport } from './routes/dev-buttons'
 import { Route as DbRouteImport } from './routes/db'
 import { Route as IndexRouteImport } from './routes/index'
@@ -17,6 +19,16 @@ import { Route as IndexRouteImport } from './routes/index'
 const ProductosRoute = ProductosRouteImport.update({
   id: '/productos',
   path: '/productos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerfilRoute = PerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IniciarSesionRoute = IniciarSesionRouteImport.update({
+  id: '/iniciar-sesion',
+  path: '/iniciar-sesion',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DevButtonsRoute = DevButtonsRouteImport.update({
@@ -39,12 +51,16 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/db': typeof DbRoute
   '/dev-buttons': typeof DevButtonsRoute
+  '/iniciar-sesion': typeof IniciarSesionRoute
+  '/perfil': typeof PerfilRoute
   '/productos': typeof ProductosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/db': typeof DbRoute
   '/dev-buttons': typeof DevButtonsRoute
+  '/iniciar-sesion': typeof IniciarSesionRoute
+  '/perfil': typeof PerfilRoute
   '/productos': typeof ProductosRoute
 }
 export interface FileRoutesById {
@@ -52,20 +68,43 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/db': typeof DbRoute
   '/dev-buttons': typeof DevButtonsRoute
+  '/iniciar-sesion': typeof IniciarSesionRoute
+  '/perfil': typeof PerfilRoute
   '/productos': typeof ProductosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/db' | '/dev-buttons' | '/productos'
+  fullPaths:
+    | '/'
+    | '/db'
+    | '/dev-buttons'
+    | '/iniciar-sesion'
+    | '/perfil'
+    | '/productos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/db' | '/dev-buttons' | '/productos'
-  id: '__root__' | '/' | '/db' | '/dev-buttons' | '/productos'
+  to:
+    | '/'
+    | '/db'
+    | '/dev-buttons'
+    | '/iniciar-sesion'
+    | '/perfil'
+    | '/productos'
+  id:
+    | '__root__'
+    | '/'
+    | '/db'
+    | '/dev-buttons'
+    | '/iniciar-sesion'
+    | '/perfil'
+    | '/productos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DbRoute: typeof DbRoute
   DevButtonsRoute: typeof DevButtonsRoute
+  IniciarSesionRoute: typeof IniciarSesionRoute
+  PerfilRoute: typeof PerfilRoute
   ProductosRoute: typeof ProductosRoute
 }
 
@@ -76,6 +115,20 @@ declare module '@tanstack/react-router' {
       path: '/productos'
       fullPath: '/productos'
       preLoaderRoute: typeof ProductosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perfil': {
+      id: '/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/iniciar-sesion': {
+      id: '/iniciar-sesion'
+      path: '/iniciar-sesion'
+      fullPath: '/iniciar-sesion'
+      preLoaderRoute: typeof IniciarSesionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dev-buttons': {
@@ -106,6 +159,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DbRoute: DbRoute,
   DevButtonsRoute: DevButtonsRoute,
+  IniciarSesionRoute: IniciarSesionRoute,
+  PerfilRoute: PerfilRoute,
   ProductosRoute: ProductosRoute,
 }
 export const routeTree = rootRouteImport

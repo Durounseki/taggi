@@ -9,7 +9,6 @@ const app = new Hono();
 
 export const authenticate = async (c, next) => {
   const token = getCookie(c, "auth_token");
-
   if (!token) {
     return c.json({ error: "Unauthorized" }, 401);
   }
@@ -19,8 +18,10 @@ export const authenticate = async (c, next) => {
     if (!secret) throw new Error("JWT_SECRET is not configured.");
 
     const payload = await verify(token, secret);
+
     c.set("userId", payload.sub);
     c.set("userRole", payload.role);
+
     await next();
   } catch (error) {
     return c.json({ error: `Invalid or expired token: ${error}` }, 401);
@@ -84,9 +85,33 @@ const sendResetEmail = async (sender, receiver, resetLink, resendApiKey) => {
   }
 };
 
-app.get("/", authenticate, (c) => {
+app.get("/", authenticate, async (c) => {
   const userId = c.get("userId");
-  return c.json({ userId: userId });
+  try {
+    const adapter = new PrismaD1(c.env.DB);
+    const prisma = new PrismaClient({ adapter });
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        phone: true,
+        role: true,
+        clinic: true,
+        petsOwned: true,
+        petsVetted: true,
+      },
+    });
+    if (!user) {
+      console.error("User not found.");
+      return c.json({ error: "User not found" }, 404);
+    }
+    return c.json({ user });
+  } catch (error) {
+    console.error("Failed to authenticate user:", error);
+    return c.json({ error: "Unauthorized" }, 401);
+  }
 });
 
 app.post("/signup", async (c) => {
@@ -120,7 +145,7 @@ app.post("/login", async (c) => {
     });
 
     if (!user) {
-      return c.json({ error: "Invalid credentials" }, 401);
+      return c.json({ error: "Invalid credentials", status: 401 }, 401);
     }
 
     const isMatch = await verifyPassword(password, user.password);
