@@ -1,0 +1,85 @@
+.btn {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 9999px;
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  border-color: var(--color-primary);
+}
+.primary:hover:not(:disabled),
+.primary.forceHover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+.primary:active:not(:disabled),
+.primary.forceActive {
+  background-color: var(--color-primary-active);
+  border-color: var(--color-primary-active);
+}
+
+.secondary {
+  background-color: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.secondary:hover:not(:disabled),
+.secondary.forceHover {
+  border-color: var(--color-primary-hover);
+  color: var(--color-primary-hover);
+}
+.secondary:active:not(:disabled),
+.secondary.forceActive {
+  border-color: var(--color-primary-active);
+  color: var(--color-primary-active);
+}
+
+.destructive {
+  background-color: var(--color-error);
+  color: var(--color-text-on-dark);
+  border-color: var(--color-error);
+}
+.destructive:hover:not(:disabled),
+.destructive.forceHover {
+  background-color: var(--color-error-hover);
+  border-color: var(--color-error-hover);
+}
+.destructive:active:not(:disabled),
+.destructive.forceActive {
+  background-color: var(--color-error-active);
+  border-color: var(--color-error-active);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* .primary:disabled {
+  background-color: var(--color-disabled);
+  border-color: var(--color-disabled);
+  color: var(--color-text-muted);
+}
+
+.secondary:disabled {
+  background-color: transparent;
+  border-color: var(--color-disabled);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  opacity: 0.7;
+} */

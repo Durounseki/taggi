@@ -1,24 +1,54 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
+import heroImgWide from "../assets/chato2.jpg";
+import heroImgNarrow from "../assets/chato.jpg";
+import styles from "../styles/index.module.css";
+import Button from "../components/Button";
+import Carousel from "../components/Carousell";
+import { productsQueryOptions, useProducts } from "../data/products";
 
 export const Route = createFileRoute("/")({
   component: RouteComponent,
+  loader: async ({ context }) => {
+    const queryClient = context.queryClient;
+    await queryClient.ensureQueryData(productsQueryOptions);
+  },
 });
 
 function RouteComponent() {
+  const { data: products = [] } = useProducts();
+  const slides = products.map((product) => {
+    return {
+      id: product.id,
+      name: product.name,
+      imageKey: product.imageKey,
+      alt: product.name,
+      description: `$ ${product.price} MXN`,
+    };
+  });
+  console.log(slides);
   return (
-    <main className="homepage-container">
-      <section className="hero-section">
-        <div>
+    <main className="page-container">
+      <section className={styles.heroSection}>
+        <picture>
+          <source media="(max-width: 767px)" srcset={heroImgNarrow} />
+          <source media="(min-width: 768px)" srcset={heroImgWide} />
+          <img
+            src={heroImgWide}
+            alt="A boxer dog sitting in tall grass with a pet tag."
+            className={styles.heroImg}
+          />
+        </picture>
+        <div className={styles.heroContent}>
           <h1>La Placa Inteligente para la Mascota que Amas</h1>
-          <p>
-            Tranquilidad en tu bolsillo. El perfil digital que ayuda a tu mejor
-            amigo a volver a casa.
-          </p>
-          <Link to="/products" className="cta-button">
+          <Button to="/products" variant="primary" id={styles.heroButton}>
             ¡Obten tu Taggi!
-          </Link>
+          </Button>
         </div>
+      </section>
+      <section className={styles.featuredProducts}>
+        <h2>Elige tu Taggi</h2>
+        {slides?.length > 0 && <Carousel slides={slides}></Carousel>}
       </section>
       <section className="benefits-section">
         <h2>¿Por Qué Taggi?</h2>

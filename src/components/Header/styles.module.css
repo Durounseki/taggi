@@ -1,0 +1,28 @@
+.mainHeader {
+  width: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.logo {
+  height: 40px;
+}
+.mainNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mainNav a {
+  text-decoration: none;
+  font-weight: 900;
+  color: var(--color-text-base);
+}
+
+.mainNav a:hover {
+  color: var(--color-secondary);
+}
+
+.navLinks {
+  display: flex;
+  gap: 16px;
+}

@@ -1,13 +1,15 @@
 import { Link } from "@tanstack/react-router";
+import logo from "../../assets/Logo.svg";
+import styles from "./styles.module.css";
 
 function Header() {
   return (
-    <header>
-      <nav>
+    <header className={styles.mainHeader}>
+      <nav className={styles.mainNav}>
         <Link to="/">
-          <h1>Taggi</h1>
+          <img className={styles.logo} src={logo} alt="Taggi-Logo" />
         </Link>
-        <div>
+        <div className={styles.navLinks}>
           <Link to="/productos">Productos</Link>
           <Link to="/iniciar-sesion">Iniciar Sesión</Link>
           <Link to="/registrarse">Registrarse</Link>

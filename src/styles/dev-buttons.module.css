@@ -1,0 +1,85 @@
+.container {
+  padding: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  font-family: var(--font-secondary);
+}
+
+.container h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.container p {
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+  margin-bottom: 2rem;
+}
+
+.section {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.section h2 {
+  font-family: var(--font-primary);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.5rem;
+}
+
+.buttonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.buttonContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.buttonContainer span {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  font-family: monospace;
+}
+
+.forceHoverPrimary {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+.forceActivePrimary {
+  background-color: var(--color-primary-active);
+  border-color: var(--color-primary-active);
+}
+
+.forceHoverSecondary {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  border-color: var(--color-primary);
+}
+.forceActiveSecondary {
+  background-color: var(--color-primary-active);
+  border-color: var(--color-primary-active);
+  color: var(--color-text-on-primary);
+}
+
+.forceHoverDestructive {
+  background-color: var(--color-error-hover);
+  border-color: var(--color-error-hover);
+}
+.forceActiveDestructive {
+  background-color: var(--color-error-active);
+  border-color: var(--color-error-active);
+}
