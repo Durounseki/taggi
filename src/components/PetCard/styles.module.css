@@ -1,0 +1,40 @@
+.petCard {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.petLink {
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+  color: inherit;
+}
+
+.petName {
+  font-size: 1.2rem;
+  color: var(--color-text-base);
+  margin: 0;
+}
+
+.petBreed {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.petStatus {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.petActions {
+  display: flex;
+  justify-content: flex-end;
+}

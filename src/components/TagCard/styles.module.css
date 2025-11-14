@@ -1,0 +1,25 @@
+.tagCard {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.tagId {
+  font-size: 1.1rem;
+  color: var(--color-text-base);
+  margin-bottom: 0.5rem;
+}
+
+.tagStatus {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+}
+
+.tagActions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}

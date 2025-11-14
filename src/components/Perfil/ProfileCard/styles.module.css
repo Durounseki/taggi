@@ -1,0 +1,32 @@
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  color: var(--color-text-base);
+  margin-bottom: 0.5rem;
+}
+
+.cardDescription {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+}
+
+.card .authContainer {
+  padding: 0;
+  min-height: auto;
+  background-color: transparent;
+}
+.card .authCard {
+  box-shadow: none;
+  padding: 0;
+  border: none;
+}

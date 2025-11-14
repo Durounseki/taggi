@@ -1,8 +1,7 @@
-// src/routes/login.jsx
-
 import { createFileRoute, Link } from "@tanstack/react-router";
 import AuthForm from "../components/AuthForm";
 import { useAuth } from "../data/auth";
+import styles from "../styles/iniciar-sesion.module.css";
 
 export const Route = createFileRoute("/iniciar-sesion")({
   validateSearch: (search) => {
@@ -42,12 +41,14 @@ function RouteComponent() {
   );
 
   return (
-    <AuthForm
-      title="Iniciar Sesión"
-      fields={loginFields}
-      action={actionProps}
-      successRedirect={redirect || "/perfil"}
-      footerContent={footerContent}
-    />
+    <main className={styles.authContainer}>
+      <AuthForm
+        title="Iniciar Sesión"
+        fields={loginFields}
+        action={actionProps}
+        successRedirect={redirect || "/perfil"}
+        footerContent={footerContent}
+      />
+    </main>
   );
 }

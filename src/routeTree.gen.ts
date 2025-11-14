@@ -15,6 +15,10 @@ import { Route as IniciarSesionRouteImport } from './routes/iniciar-sesion'
 import { Route as DevButtonsRouteImport } from './routes/dev-buttons'
 import { Route as DbRouteImport } from './routes/db'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PerfilIndexRouteImport } from './routes/perfil/index'
+import { Route as PerfilTaggiRouteImport } from './routes/perfil/taggi'
+import { Route as PerfilMascotasRouteImport } from './routes/perfil/mascotas'
+import { Route as PerfilAjustesRouteImport } from './routes/perfil/ajustes'
 
 const ProductosRoute = ProductosRouteImport.update({
   id: '/productos',
@@ -46,22 +50,49 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PerfilIndexRoute = PerfilIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PerfilRoute,
+} as any)
+const PerfilTaggiRoute = PerfilTaggiRouteImport.update({
+  id: '/taggi',
+  path: '/taggi',
+  getParentRoute: () => PerfilRoute,
+} as any)
+const PerfilMascotasRoute = PerfilMascotasRouteImport.update({
+  id: '/mascotas',
+  path: '/mascotas',
+  getParentRoute: () => PerfilRoute,
+} as any)
+const PerfilAjustesRoute = PerfilAjustesRouteImport.update({
+  id: '/ajustes',
+  path: '/ajustes',
+  getParentRoute: () => PerfilRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/db': typeof DbRoute
   '/dev-buttons': typeof DevButtonsRoute
   '/iniciar-sesion': typeof IniciarSesionRoute
-  '/perfil': typeof PerfilRoute
+  '/perfil': typeof PerfilRouteWithChildren
   '/productos': typeof ProductosRoute
+  '/perfil/ajustes': typeof PerfilAjustesRoute
+  '/perfil/mascotas': typeof PerfilMascotasRoute
+  '/perfil/taggi': typeof PerfilTaggiRoute
+  '/perfil/': typeof PerfilIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/db': typeof DbRoute
   '/dev-buttons': typeof DevButtonsRoute
   '/iniciar-sesion': typeof IniciarSesionRoute
-  '/perfil': typeof PerfilRoute
   '/productos': typeof ProductosRoute
+  '/perfil/ajustes': typeof PerfilAjustesRoute
+  '/perfil/mascotas': typeof PerfilMascotasRoute
+  '/perfil/taggi': typeof PerfilTaggiRoute
+  '/perfil': typeof PerfilIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -69,8 +100,12 @@ export interface FileRoutesById {
   '/db': typeof DbRoute
   '/dev-buttons': typeof DevButtonsRoute
   '/iniciar-sesion': typeof IniciarSesionRoute
-  '/perfil': typeof PerfilRoute
+  '/perfil': typeof PerfilRouteWithChildren
   '/productos': typeof ProductosRoute
+  '/perfil/ajustes': typeof PerfilAjustesRoute
+  '/perfil/mascotas': typeof PerfilMascotasRoute
+  '/perfil/taggi': typeof PerfilTaggiRoute
+  '/perfil/': typeof PerfilIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -81,14 +116,21 @@ export interface FileRouteTypes {
     | '/iniciar-sesion'
     | '/perfil'
     | '/productos'
+    | '/perfil/ajustes'
+    | '/perfil/mascotas'
+    | '/perfil/taggi'
+    | '/perfil/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/db'
     | '/dev-buttons'
     | '/iniciar-sesion'
-    | '/perfil'
     | '/productos'
+    | '/perfil/ajustes'
+    | '/perfil/mascotas'
+    | '/perfil/taggi'
+    | '/perfil'
   id:
     | '__root__'
     | '/'
@@ -97,6 +139,10 @@ export interface FileRouteTypes {
     | '/iniciar-sesion'
     | '/perfil'
     | '/productos'
+    | '/perfil/ajustes'
+    | '/perfil/mascotas'
+    | '/perfil/taggi'
+    | '/perfil/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -104,7 +150,7 @@ export interface RootRouteChildren {
   DbRoute: typeof DbRoute
   DevButtonsRoute: typeof DevButtonsRoute
   IniciarSesionRoute: typeof IniciarSesionRoute
-  PerfilRoute: typeof PerfilRoute
+  PerfilRoute: typeof PerfilRouteWithChildren
   ProductosRoute: typeof ProductosRoute
 }
 
@@ -152,15 +198,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/perfil/': {
+      id: '/perfil/'
+      path: '/'
+      fullPath: '/perfil/'
+      preLoaderRoute: typeof PerfilIndexRouteImport
+      parentRoute: typeof PerfilRoute
+    }
+    '/perfil/taggi': {
+      id: '/perfil/taggi'
+      path: '/taggi'
+      fullPath: '/perfil/taggi'
+      preLoaderRoute: typeof PerfilTaggiRouteImport
+      parentRoute: typeof PerfilRoute
+    }
+    '/perfil/mascotas': {
+      id: '/perfil/mascotas'
+      path: '/mascotas'
+      fullPath: '/perfil/mascotas'
+      preLoaderRoute: typeof PerfilMascotasRouteImport
+      parentRoute: typeof PerfilRoute
+    }
+    '/perfil/ajustes': {
+      id: '/perfil/ajustes'
+      path: '/ajustes'
+      fullPath: '/perfil/ajustes'
+      preLoaderRoute: typeof PerfilAjustesRouteImport
+      parentRoute: typeof PerfilRoute
+    }
   }
 }
+
+interface PerfilRouteChildren {
+  PerfilAjustesRoute: typeof PerfilAjustesRoute
+  PerfilMascotasRoute: typeof PerfilMascotasRoute
+  PerfilTaggiRoute: typeof PerfilTaggiRoute
+  PerfilIndexRoute: typeof PerfilIndexRoute
+}
+
+const PerfilRouteChildren: PerfilRouteChildren = {
+  PerfilAjustesRoute: PerfilAjustesRoute,
+  PerfilMascotasRoute: PerfilMascotasRoute,
+  PerfilTaggiRoute: PerfilTaggiRoute,
+  PerfilIndexRoute: PerfilIndexRoute,
+}
+
+const PerfilRouteWithChildren =
+  PerfilRoute._addFileChildren(PerfilRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DbRoute: DbRoute,
   DevButtonsRoute: DevButtonsRoute,
   IniciarSesionRoute: IniciarSesionRoute,
-  PerfilRoute: PerfilRoute,
+  PerfilRoute: PerfilRouteWithChildren,
   ProductosRoute: ProductosRoute,
 }
 export const routeTree = rootRouteImport

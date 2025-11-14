@@ -1,0 +1,45 @@
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+@media (min-width: 1024px) {
+  .cardGrid {
+    display: none;
+  }
+}
+
+.cardLink {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.cardLink:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(87, 122, 154, 0.15);
+}
+
+.cardIcon {
+  line-height: 1;
+}
+
+.cardTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text-base);
+  margin: 0;
+}

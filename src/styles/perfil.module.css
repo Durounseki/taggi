@@ -1,0 +1,88 @@
+.sectionContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.asideMobile {
+  display: block;
+}
+
+.asideDesktop {
+  display: none;
+}
+
+@media (min-width: 800px) {
+  .asideDesktop {
+    display: block;
+  }
+  .asideMobile {
+    display: none;
+  }
+}
+
+.perfilContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem 1rem;
+  font-family: var(--font-secondary);
+}
+
+.profileHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profilePicturePlaceholder {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.userName {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin: 0;
+}
+
+.userRole {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.mainContentArea {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.outletContent {
+  flex-grow: 1;
+  padding: 1rem 0;
+}
+
+@media (min-width: 800px) {
+  .mainContentArea {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 3rem;
+  }
+
+  .asideDesktop {
+    padding-top: 1rem;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: min-content;
+  }
+}
