@@ -1,21 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useAuth } from "../../data/auth";
 import Button from "../../components/Button";
 import ProfileSection from "../../components/Perfil/ProfileSection";
 import PetCard from "../../components/PetCard";
+import { petsQueryOptions, usePets } from "../../data/pets";
 
 export const Route = createFileRoute("/perfil/mascotas")({
   component: RouteComponent,
+  loader: async ({ context }) => {
+    const queryClient = context.queryClient;
+    await queryClient.ensureQueryData(petsQueryOptions);
+  },
 });
 
 function RouteComponent() {
-  const { user } = useAuth();
-  const mockPets = [
-    { id: "1", name: "Fido", breed: "Labrador", isLost: false },
-    { id: "2", name: "Luna", breed: "Gato Siamés", isLost: true },
-  ];
+  const { data: pets = [] } = usePets();
 
-  const cards = mockPets.map((pet) => <PetCard key={pet.id} pet={pet} />);
+  const cards = pets.map((pet) => <PetCard key={pet.id} pet={pet} />);
 
   const headerContent = (
     <>

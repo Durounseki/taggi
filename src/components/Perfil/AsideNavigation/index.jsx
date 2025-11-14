@@ -3,7 +3,6 @@ import styles from "./styles.module.css";
 
 function AsideNavigation({ sections, className }) {
   const matches = useMatches();
-  console.log(matches);
   const activePath = matches.slice(-1)[0]?.pathname || "/perfil";
 
   return (

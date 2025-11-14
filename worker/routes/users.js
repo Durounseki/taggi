@@ -26,31 +26,16 @@ app.get("/", async (c) => {
   }
 });
 
-app.get("/me", async (c) => {
+app.put("/:userId", async (c) => {
   try {
     const adapter = new PrismaD1(c.env.DB);
     const prisma = new PrismaClient({ adapter });
-    const userId = c.req.param("userId");
-    const user = await prisma.user.findUnique({
-      where: { id: userId },
-      select: { id: true, email: true, role: true },
-    });
-    if (!user) {
-      return c.json({ error: "User not found" }, 404);
-    }
-    return c.json({ user });
-  } catch (error) {
-    console.error("Error fetching user:", error);
-    return c.json({ error: "Failed to fetch user" }, 500);
-  }
-});
-
-app.put("/me", async (c) => {
-  try {
-    const adapter = new PrismaD1(c.env.DB);
-    const prisma = new PrismaClient({ adapter });
-    const userId = c.req.param("userId");
     const data = await c.req.json();
+    const userId = c.req.param("userId");
+    const currentUserId = c.get("userId");
+    if (userId !== currentUserId) {
+      return c.json({ error: "Unauthorized!" }, 403);
+    }
     const user = await prisma.user.update({
       where: { id: userId },
       data: { email: data.email, username: data.username },
@@ -62,11 +47,15 @@ app.put("/me", async (c) => {
   }
 });
 
-app.delete("/me", async (c) => {
+app.delete("/:userId", async (c) => {
   try {
     const adapter = new PrismaD1(c.env.DB);
     const prisma = new PrismaClient({ adapter });
     const userId = c.req.param("userId");
+    const currentUserId = c.get("userId");
+    if (userId !== currentUserId) {
+      return c.json({ error: "Unauthorized" }, 403);
+    }
     await prisma.user.delete({
       where: { id: userId },
     });

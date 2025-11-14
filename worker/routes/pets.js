@@ -28,6 +28,42 @@ app.get("/", authenticate, async (c) => {
       where: {
         OR: [{ ownerId: userId }, { vetId: userId }],
       },
+      select: {
+        id: true,
+        name: true,
+        photoKey: true,
+        description: true,
+        species: true,
+        breed: true,
+        age: true,
+        gender: true,
+        color: true,
+        isLost: true,
+        ownerId: true,
+        vetId: true,
+        clinicId: true,
+        vet: { select: { id: true, name: true, email: true, phone: true } },
+        clinic: {
+          select: { id: true, name: true, address: true, phone: true },
+        },
+        documents: {
+          select: {
+            id: true,
+            fileName: true,
+            fileKey: true,
+            fileType: true,
+            fileSize: true,
+            createdAt: true,
+            petId: true,
+          },
+        },
+        tag: {
+          select: { id: true, uniqueQrId: true, status: true, petId: true },
+        },
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
     });
     return c.json({ pets });
   } catch (error) {
