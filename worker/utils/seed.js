@@ -102,10 +102,12 @@ app.get("/seed", async (c) => {
         species: "Perro",
         breed: "Labrador",
         age: 3,
+        description:
+          "Fido es un perro muy amigable y bien portado. Le gusta salir a correr al parque y jugar con su pelota.",
         gender: "Macho",
         color: "Dorado",
         isLost: false,
-        photoKey: "fido-photo-key",
+        photoKey: "labrador.jpg",
         ownerId: owner.id,
         clinicId: clinic.id,
         vetId: vet.id,

@@ -35,8 +35,7 @@ export const authorize = async (c, next) => {
   c.set("userRole", "VIEWER");
 
   if (!token) {
-    await next();
-    return;
+    return next();
   }
 
   try {
@@ -44,12 +43,11 @@ export const authorize = async (c, next) => {
     const payload = await verify(token, secret);
     c.set("userId", payload.sub);
     c.set("userRole", payload.role);
-    await next();
+    return next();
   } catch (error) {
     console.war(`User only has view permissions: ${error}`);
-    await next();
+    return next();
   }
-  await next();
 };
 
 const sendResetEmail = async (sender, receiver, resetLink, resendApiKey) => {

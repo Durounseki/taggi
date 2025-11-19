@@ -6,7 +6,7 @@ import styles from "../styles/iniciar-sesion.module.css";
 export const Route = createFileRoute("/iniciar-sesion")({
   validateSearch: (search) => {
     return {
-      redirect: search.redirect ? String(search.redirect) : "/admin",
+      redirect: search.redirect ? String(search.redirect) : "/perfil",
     };
   },
   component: RouteComponent,

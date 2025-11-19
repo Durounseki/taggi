@@ -46,6 +46,9 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  --avatar-size: 160px;
+  --avatar-offset: calc(var(--avatar-size) / 2);
 }
 
 body {

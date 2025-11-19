@@ -1,11 +1,18 @@
 import styles from "./styles.module.css";
 import { Link } from "@tanstack/react-router";
 import Button from "../../components/Button";
+import ProgressiveImage from "../ProgressiveImage";
 
 function PetCard({ pet }) {
+  console.log("key:", pet.photoKey);
   return (
     <div className={styles.petCard}>
-      <Link to={`/pet/${pet.id}`} className={styles.petLink}>
+      <ProgressiveImage
+        srcKey={pet.photoKey}
+        alt={pet.name}
+        className={styles.petThumbnail}
+      />
+      <Link to={`/mascotas/${pet.id}`} className={styles.petLink}>
         <div className={styles.petInfo}>
           <h3 className={styles.petName}>{pet.name}</h3>
           <p className={styles.petBreed}>{pet.breed}</p>
@@ -14,9 +21,8 @@ function PetCard({ pet }) {
           {pet.isLost ? "🔴 PERDIDO" : "🟢 Activo"}
         </span>
       </Link>
-
       <div className={styles.petActions}>
-        <Button variant="secondary" to={`/pet/${pet.id}`}>
+        <Button variant="secondary" to={`/mascotas/${pet.id}`}>
           Ver Perfil
         </Button>
       </div>

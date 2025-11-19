@@ -7,7 +7,6 @@ import {
 
 const getPets = async () => {
   const res = await fetch(`/api/pets`);
-  console.log(res);
   if (!res.ok) {
     throw new Error("Failed to fetch user pets");
   }
@@ -23,4 +22,23 @@ export const petsQueryOptions = {
 
 export const usePets = () => {
   return useQuery(petsQueryOptions);
+};
+
+const getPet = async (petId) => {
+  console.log(petId);
+  const res = await fetch(`/api/pets/${petId}`);
+  if (!res.ok) {
+    throw new Error("Failed to fetch pet details.");
+  }
+  const data = await res.json();
+  return data.pet;
+};
+
+export const petQueryOptions = (petId) => ({
+  queryKey: ["pets", petId],
+  queryFn: () => getPet(petId),
+});
+
+export const usePet = (petId) => {
+  return useQuery(petQueryOptions(petId));
 };

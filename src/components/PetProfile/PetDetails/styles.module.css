@@ -1,0 +1,120 @@
+.detailsGrid {
+  display: grid;
+  gap: 2rem;
+  padding: 1rem 0;
+  font-family: var(--font-secondary);
+}
+
+@media (min-width: 768px) {
+  .detailsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.petDetailsHeader {
+  display: grid;
+  grid-template-columns: 1fr 100px;
+  row-gap: 1rem;
+}
+.petEditButton {
+  grid-column: 2;
+  margin-bottom: 1.5rem;
+}
+.petState {
+  padding: 8px 16px;
+  border-radius: 40px;
+  font-weight: 700;
+  text-align: center;
+  align-self: center;
+}
+
+.isSafe {
+  border: solid 2px var(--color-primary);
+  color: var(--color-primary);
+}
+
+.isLost {
+  border: solid 2px var(--color-error);
+  color: var(--color-error);
+}
+
+.sectionTitle {
+  font-size: 1.25rem;
+  font-family: var(--font-primary);
+  font-weight: 700;
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.description {
+  font-style: italic;
+  color: var(--color-text-base);
+  padding: 0.5rem 0;
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.5rem 0;
+  border-bottom: 1px dotted var(--color-border);
+}
+
+.detailLabel {
+  font-weight: 600;
+  color: var(--color-text-base);
+  flex-basis: 40%;
+}
+
+.detailValue {
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  text-align: right;
+  flex-basis: 60%;
+}
+
+.basicSection,
+.privateSection,
+.statusSection {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.privateSection {
+  border-left: 5px solid var(--color-accent);
+}
+
+.lostStatus {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-error);
+  text-align: center;
+  padding: 1rem;
+  background-color: rgba(242, 143, 107, 0.1);
+  border-radius: 6px;
+}
+
+.activeStatus {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-success);
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.contactInfo {
+  margin-top: 1rem;
+  border-top: 1px dashed var(--color-border);
+  padding-top: 1rem;
+  text-align: center;
+}
+
+.contactInfo h4 {
+  font-size: 1rem;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}

@@ -4,6 +4,14 @@
   border-radius: 8px;
   padding: 1.5rem;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  row-gap: 8px;
+  column-gap: 20px;
+}
+
+.petInfoContainer {
+  flex: 1;
 }
 
 .petLink {
@@ -11,10 +19,15 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.5rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--color-border);
   color: inherit;
+}
+
+.petThumbnail {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
 }
 
 .petName {
@@ -37,4 +50,5 @@
 .petActions {
   display: flex;
   justify-content: flex-end;
+  grid-column: 2;
 }

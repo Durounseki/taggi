@@ -39,27 +39,27 @@ app.get("/", authenticate, async (c) => {
         gender: true,
         color: true,
         isLost: true,
-        ownerId: true,
-        vetId: true,
-        clinicId: true,
-        vet: { select: { id: true, name: true, email: true, phone: true } },
-        clinic: {
-          select: { id: true, name: true, address: true, phone: true },
-        },
-        documents: {
-          select: {
-            id: true,
-            fileName: true,
-            fileKey: true,
-            fileType: true,
-            fileSize: true,
-            createdAt: true,
-            petId: true,
-          },
-        },
-        tag: {
-          select: { id: true, uniqueQrId: true, status: true, petId: true },
-        },
+        // ownerId: true,
+        // vetId: true,
+        // clinicId: true,
+        // vet: { select: { id: true, name: true, email: true, phone: true } },
+        // clinic: {
+        //   select: { id: true, name: true, address: true, phone: true },
+        // },
+        // documents: {
+        //   select: {
+        //     id: true,
+        //     fileName: true,
+        //     fileKey: true,
+        //     fileType: true,
+        //     fileSize: true,
+        //     createdAt: true,
+        //     petId: true,
+        //   },
+        // },
+        // tag: {
+        //   select: { id: true, uniqueQrId: true, status: true, petId: true },
+        // },
       },
       orderBy: {
         createdAt: "desc",
