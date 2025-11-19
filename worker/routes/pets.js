@@ -83,8 +83,11 @@ app.get("/:petId", authorize, async (c) => {
       where: { id: petId },
       include: {
         owner: { select: { phone: true } },
-        vet: true,
-        documents: true,
+        vet: { select: { name: true, phone: true } },
+        documents: {
+          select: { id: true, fileName: true, fileType: true, fileSize: true },
+        },
+        tag: { select: { uniqueQrId: true } },
       },
     });
     if (!pet) {
@@ -99,16 +102,17 @@ app.get("/:petId", authorize, async (c) => {
     }
     const publicData = {
       name: pet.name,
-      photo: pet.photo,
+      photoKey: pet.photo,
       description: pet.description,
       species: pet.species,
-      clinic: pet.clinic,
       breed: pet.breed,
       age: pet.age,
       gender: pet.gender,
       color: pet.color,
       isLost: pet.isLost,
       ownerContact: pet.isLost ? pet.owner.phone : null,
+      ownerId: pet.owner.id,
+      vetId: pet.vetId,
     };
     return c.json({ pet: publicData });
   } catch (error) {
@@ -160,25 +164,28 @@ app.post("/", authenticate, async (c) => {
   }
 });
 
-app.put("/:petId", authenticate, async (c) => {
+app.patch("/:petId", authenticate, async (c) => {
   try {
     const adapter = new PrismaD1(c.env.DB);
     const prisma = new PrismaClient({ adapter });
     const petId = c.req.param("petId");
     const userId = c.get("userId");
-    const { ownerId, vetId, ...data } = await c.req.json();
+    const { ownerId, tag, documents, ...data } = await c.req.json();
 
     const { error, status } = await checkOwnership(prisma, petId, userId);
     if (error) {
       return c.json({ error }, status);
     }
+    if (Object.keys(data).length === 0) {
+      return c.json({ error: "No fields provided for update" }, 400);
+    }
 
-    await prisma.pet.update({
+    const updatedPet = await prisma.pet.update({
       where: { id: petId },
       data,
     });
 
-    return c.json({ message: "Pet updated" });
+    return c.json({ pet: updatedPet, message: "Pet updated" });
   } catch (error) {
     console.error("Error updating pet:", error);
     return c.json({ error: "Failed to update pet" }, 500);

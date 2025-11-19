@@ -1,9 +1,4 @@
-import {
-  useQuery,
-  useMutation,
-  useQueryClient,
-  queryOptions,
-} from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
 const getPets = async () => {
   const res = await fetch(`/api/pets`);
@@ -41,4 +36,86 @@ export const petQueryOptions = (petId) => ({
 
 export const usePet = (petId) => {
   return useQuery(petQueryOptions(petId));
+};
+
+export const useReportLost = (petId) => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (isLost) => {
+      const response = await fetch(`/api/pets/${petId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ isLost }),
+      });
+      if (!response.ok) {
+        throw new Error(`Failed to update status: ${response.status}`);
+      }
+      return response.json();
+    },
+    onMutate: async (newIsLostState) => {
+      await queryClient.cancelQueries({ queryKey: ["pets", petId] });
+      const previousPet = queryClient.getQueryData(["pets", petId]);
+      queryClient.setQueryData(["pets", petId], (old) => {
+        if (!old) return old;
+        return {
+          ...old,
+          isLost: newIsLostState,
+        };
+      });
+      return { previousPet };
+    },
+    onError: (err, newIsLostState, context) => {
+      if (context?.previousPet) {
+        queryClient.setQueryData(["pets", petId], context.previousPet);
+      }
+      console.error("Rollback ejecutado:", err);
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ["pets", petId] });
+      queryClient.invalidateQueries({ queryKey: ["currentUser", "pets"] });
+    },
+  });
+};
+
+export const useUpdatePet = (petId) => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (updatedFields) => {
+      const response = await fetch(`/api/pets/${petId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedFields),
+      });
+      if (!response.ok) {
+        throw new Error(`Failed to update pet: ${response.status}`);
+      }
+      return response.json();
+    },
+    onMutate: async (newFields) => {
+      await queryClient.cancelQueries({ queryKey: ["pets", petId] });
+      const previousPet = queryClient.getQueryData(["pets", petId]);
+
+      queryClient.setQueryData(["pets", petId], (old) => {
+        if (!old) return old;
+        return {
+          ...old,
+          ...newFields,
+        };
+      });
+      return { previousPet };
+    },
+
+    onError: (err, newFields, context) => {
+      if (context?.previousPet) {
+        queryClient.setQueryData(["pets", petId], context.previousPet);
+      }
+      console.error("Rollback de edición ejecutado:", err);
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ["pets", petId] });
+      queryClient.invalidateQueries({ queryKey: ["currentUser", "pets"] });
+    },
+  });
 };

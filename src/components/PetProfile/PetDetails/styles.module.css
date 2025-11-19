@@ -12,9 +12,10 @@
 }
 .petDetailsHeader {
   display: grid;
-  grid-template-columns: 1fr 100px;
+  grid-template-columns: 1fr 120px;
   row-gap: 1rem;
 }
+
 .petEditButton {
   grid-column: 2;
   margin-bottom: 1.5rem;
