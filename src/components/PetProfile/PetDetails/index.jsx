@@ -178,24 +178,27 @@ function PetDetails({ pet, isOwner }) {
           <div key={index} className={styles.contactCard}>
             {isEditing ? (
               <div className={styles.contactEditGrid}>
+                <label>Nombre</label>
                 <input
-                  placeholder="Nombre"
+                  placeholder="Carlos"
                   value={contact.name}
                   onChange={(e) =>
                     handleContactChange(index, "name", e.target.value)
                   }
                   className={styles.detailInput}
                 />
+                <label>Teléfono</label>
                 <input
-                  placeholder="Teléfono"
+                  placeholder="5511223344"
                   value={contact.phone}
                   onChange={(e) =>
                     handleContactChange(index, "phone", e.target.value)
                   }
                   className={styles.detailInput}
                 />
+                <label>Relación</label>
                 <input
-                  placeholder="Relación (ej. Hermano)"
+                  placeholder="Hermano"
                   value={contact.relation}
                   onChange={(e) =>
                     handleContactChange(index, "relation", e.target.value)
@@ -203,11 +206,11 @@ function PetDetails({ pet, isOwner }) {
                   className={styles.detailInput}
                 />
                 <Button
+                  variant="secondary"
                   className={styles.deleteContact}
                   onClick={() => handleRemoveContact(index)}
-                  title="Eliminar"
                 >
-                  <FaTrash />
+                  Remover
                 </Button>
               </div>
             ) : (
@@ -228,13 +231,8 @@ function PetDetails({ pet, isOwner }) {
           </div>
         ))}
         {isEditing && (
-          <Button
-            className={styles.contactAction}
-            onClick={handleAddContact}
-            title="Agregar contacto"
-            type="button"
-          >
-            <FaPlus />
+          <Button className={styles.contactAction} onClick={handleAddContact}>
+            Nuevo
           </Button>
         )}
       </div>
@@ -370,7 +368,7 @@ function PetDetails({ pet, isOwner }) {
         )}
       </section>
       {pet.isLost && (
-        <section className={styles.emergencyContacts}>
+        <div className={styles.emergencyContacts}>
           <h4>¿Encontraste a mi mascota?</h4>
           <p>Por favor llama a uno de estos números</p>
           {pet.emergencyContacts && pet.emergencyContacts.length > 0 ? (
@@ -387,7 +385,7 @@ function PetDetails({ pet, isOwner }) {
               Por favor, llama a: <strong>{pet.owner?.phone}</strong>
             </p>
           )}
-        </section>
+        </div>
       )}
       {isPrivateView && (
         <Button

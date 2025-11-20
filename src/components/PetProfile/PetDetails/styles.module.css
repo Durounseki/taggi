@@ -5,11 +5,6 @@
   font-family: var(--font-secondary);
 }
 
-@media (min-width: 600px) {
-  .detailsGrid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
 .petDetailsHeader {
   display: grid;
   grid-template-columns: 1fr 120px;
@@ -43,17 +38,13 @@
 }
 
 .mobile {
+  display: block;
+}
+
+.desktop {
   display: none;
 }
 
-@media (max-width: 600px) {
-  .desktop {
-    display: none;
-  }
-  .mobile {
-    display: block;
-  }
-}
 .petState {
   padding: 8px 16px;
   border-radius: 40px;
@@ -108,6 +99,10 @@
   font-weight: 600;
   color: var(--color-text-base);
   flex-basis: 40%;
+}
+
+.contactsContainer h4 {
+  margin-bottom: 1rem;
 }
 
 .detailValue {
@@ -166,6 +161,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  width: 100%;
 }
 
 .detailField label {
@@ -180,6 +176,8 @@
   padding: 0.5rem 1rem;
   border-radius: 1.5rem;
   border: 1px solid var(--color-border);
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .descriptionInput {
@@ -242,22 +240,44 @@
 
 .contactAction,
 .deleteContact {
-  width: 30px;
-  height: 30px;
-  padding: 2px;
   display: flex;
   justify-content: center;
   align-items: center;
   box-sizing: border-box;
   align-self: end;
+  padding: 4px 8px !important;
+  justify-self: end;
+  grid-column: 2;
+  width: 120px;
 }
 
+.contactCard {
+  width: 100%;
+}
 .contactEditGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 2fr;
   gap: 0.5rem;
+  align-items: center;
+  border-bottom: 1px dotted var(--color-border);
+}
+
+.contactEditGrid label {
+  justify-self: end;
 }
 
 .deleteContact {
   align-self: center;
+}
+
+@media (min-width: 600px) {
+  /* .petActions {
+    position: unset;
+  } */
+  .desktop {
+    display: block;
+  }
+  .mobile {
+    display: none;
+  }
 }

@@ -62,9 +62,9 @@
 .infoContainer {
   background-color: var(--color-background);
   padding: 0 1rem;
-  border-radius: 0 0 12px 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
   position: relative;
+  max-width: 800px;
+  margin-inline: auto;
 }
 
 .infoContainer h1 {
