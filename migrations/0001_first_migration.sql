@@ -1,3 +1,5 @@
+-- Migration number: 0001 	 2025-11-20T16:09:02.815Z
+-- Migration number: 0001 	 2025-11-20T15:50:15.553Z
 -- CreateTable
 CREATE TABLE "User" (
     "id" TEXT NOT NULL PRIMARY KEY,

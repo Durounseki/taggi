@@ -10,7 +10,7 @@
     "preview": "npm run build && vite preview",
     "deploy": "npm run build && wrangler deploy",
     "d1:diff-init": "prisma migrate diff --from-empty --to-schema-datamodel ./prisma/schema.prisma --script --output",
-    "d1:diff": "prisma migrate diff --from-migrations ./migrations --to-schema-datamodel ./prisma/schema.prisma --script --output"
+    "d1:diff": "prisma migrate diff --from-local-d1 --to-schema-datamodel ./prisma/schema.prisma --script --output"
   },
   "dependencies": {
     "@prisma/adapter-d1": "^6.19.0",

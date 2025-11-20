@@ -88,6 +88,8 @@ app.get("/:petId", authorize, async (c) => {
           select: { id: true, fileName: true, fileType: true, fileSize: true },
         },
         tag: { select: { uniqueQrId: true } },
+        emergencyContacts: true,
+        clinic: { select: { name: true, address: true, phone: true } },
       },
     });
     if (!pet) {
@@ -170,19 +172,44 @@ app.patch("/:petId", authenticate, async (c) => {
     const prisma = new PrismaClient({ adapter });
     const petId = c.req.param("petId");
     const userId = c.get("userId");
-    const { ownerId, tag, documents, ...data } = await c.req.json();
+    const {
+      owner,
+      ownerId,
+      vet,
+      vetId,
+      tag,
+      clinic,
+      clinicId,
+      documents,
+      emergencyContacts,
+      ...data
+    } = await c.req.json();
 
     const { error, status } = await checkOwnership(prisma, petId, userId);
     if (error) {
       return c.json({ error }, status);
     }
-    if (Object.keys(data).length === 0) {
+    const dataToUpdate = {
+      ...data,
+    };
+
+    if (emergencyContacts && Array.isArray(emergencyContacts)) {
+      dataToUpdate.emergencyContacts = {
+        deleteMany: {},
+        create: emergencyContacts.map((contact) => ({
+          name: contact.name,
+          phone: contact.phone,
+          relation: contact.relation || "",
+        })),
+      };
+    }
+    if (Object.keys(dataToUpdate).length === 0) {
       return c.json({ error: "No fields provided for update" }, 400);
     }
-
     const updatedPet = await prisma.pet.update({
       where: { id: petId },
-      data,
+      data: dataToUpdate,
+      include: { emergencyContacts: true },
     });
 
     return c.json({ pet: updatedPet, message: "Pet updated" });
