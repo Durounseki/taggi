@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
-const getPets = async () => {
+const fetchPets = async () => {
   const res = await fetch(`/api/pets`);
   if (!res.ok) {
     throw new Error("Failed to fetch user pets");
@@ -12,14 +12,14 @@ const getPets = async () => {
 
 export const petsQueryOptions = {
   queryKey: ["currentUser", "pets"],
-  queryFn: getPets,
+  queryFn: fetchPets,
 };
 
 export const usePets = () => {
   return useQuery(petsQueryOptions);
 };
 
-const getPet = async (petId) => {
+const fetchPet = async (petId) => {
   console.log(petId);
   const res = await fetch(`/api/pets/${petId}`);
   if (!res.ok) {
@@ -31,7 +31,7 @@ const getPet = async (petId) => {
 
 export const petQueryOptions = (petId) => ({
   queryKey: ["pets", petId],
-  queryFn: () => getPet(petId),
+  queryFn: () => fetchPet(petId),
 });
 
 export const usePet = (petId) => {
@@ -115,6 +115,47 @@ export const useUpdatePet = (petId) => {
     },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["pets", petId] });
+      queryClient.invalidateQueries({ queryKey: ["currentUser", "pets"] });
+    },
+  });
+};
+
+export const useCreatePet = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (petInfo) => {
+      const response = await fetch(`/api/pets`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(petInfo),
+      });
+      if (!response.ok) {
+        throw new Error(`Failed to create pet: ${response.status}`);
+      }
+      const data = await response.json();
+      return data;
+    },
+    onMutate: async (newPet) => {
+      await queryClient.cancelQueries({ queryKey: ["currentUser", "pets"] });
+      const previousPets = queryClient.getQueryData(["currentUSer", "pets"]);
+
+      queryClient.setQueryData(["currentUser", "pets"], (old) => {
+        if (!old) return old;
+        return {
+          ...old,
+          ...newPet,
+        };
+      });
+      return { previousPets };
+    },
+    onError: (err, newPet, context) => {
+      if (context?.previousPets) {
+        queryClient.setQueryData(["currentUser", "pets"], context.previousPets);
+      }
+      console.error("Rollback de creación de mascota ejecutado:", err);
+    },
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["currentUser", "pets"] });
     },
   });

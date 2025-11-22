@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import Button from "../../components/Button";
-import ProfileSection from "../../components/Perfil/ProfileSection";
-import PetCard from "../../components/PetCard";
-import { petsQueryOptions, usePets } from "../../data/pets";
+import Button from "../../../components/Button";
+import ProfileSection from "../../../components/Perfil/ProfileSection";
+import PetCard from "../../../components/PetCard";
+import { petsQueryOptions, usePets } from "../../../data/pets";
 
-export const Route = createFileRoute("/perfil/mascotas")({
+export const Route = createFileRoute("/perfil/mascotas/")({
   component: RouteComponent,
   loader: async ({ context }) => {
     const queryClient = context.queryClient;

@@ -128,36 +128,55 @@ app.post("/", authenticate, async (c) => {
     const adapter = new PrismaD1(c.env.DB);
     const prisma = new PrismaClient({ adapter });
     const userId = c.get("userId");
-    const {
-      name,
-      photo,
-      description,
-      species,
-      clinic,
-      breed,
-      age,
-      gender,
-      color,
-      isLost,
-      ownerContact,
-    } = await c.req.json();
+    const { tag, emergencyContacts, ...data } = await c.req.json();
+
+    console.log(userId, data.ownerId);
+    console.log(data);
+    if (userId !== data.ownerId || data.vetId) {
+      return c.json({ error: "No autorizado" }, 403);
+    }
+    const petData = {
+      name: data.name,
+      description: data.description,
+      species: data.species,
+      breed: data.breed,
+      age: typeof data.age === "string" ? parseInt(data.age) : data.age,
+      gender: data.gender,
+      color: data.color,
+      isLost: false,
+      photoKey: data.photoKey || null,
+      ownerId: data.ownerId,
+      tag: tag?.uniqueQrId
+        ? {
+            connect: { uniqueQrId: tag.uniqueQrId },
+          }
+        : undefined,
+      emergencyContacts:
+        emergencyContacts && Array.isArray(emergencyContacts)
+          ? {
+              create: emergencyContacts.map((c) => ({
+                name: c.name,
+                phone: c.phone,
+                relation: c.relation,
+              })),
+            }
+          : undefined,
+    };
+
+    console.log("Registering new pet");
 
     const pet = await prisma.pet.create({
-      data: {
-        name,
-        photo,
-        description,
-        species,
-        clinic,
-        breed,
-        age,
-        gender,
-        color,
-        isLost,
-        ownerId: userId,
-        ownerContact,
-      },
+      data: petData,
     });
+
+    if (pet && tag.uniqueQrId) {
+      await prisma.tag.update({
+        where: { uniqueQrId: tag.uniqueQrId },
+        data: { status: "ACTIVE" },
+      });
+    }
+
+    console.log(pet);
 
     return c.json({ pet });
   } catch (error) {
@@ -172,18 +191,7 @@ app.patch("/:petId", authenticate, async (c) => {
     const prisma = new PrismaClient({ adapter });
     const petId = c.req.param("petId");
     const userId = c.get("userId");
-    const {
-      owner,
-      ownerId,
-      vet,
-      vetId,
-      tag,
-      clinic,
-      clinicId,
-      documents,
-      emergencyContacts,
-      ...data
-    } = await c.req.json();
+    const { emergencyContacts, ...data } = await c.req.json();
 
     const { error, status } = await checkOwnership(prisma, petId, userId);
     if (error) {

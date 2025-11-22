@@ -271,9 +271,6 @@
 }
 
 @media (min-width: 600px) {
-  /* .petActions {
-    position: unset;
-  } */
   .desktop {
     display: block;
   }

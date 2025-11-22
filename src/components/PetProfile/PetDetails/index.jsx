@@ -410,7 +410,7 @@ function PetDetails({ pet, isOwner }) {
       {isPrivateView && (
         <section className={styles.privateSection}>
           <h3 className={styles.sectionTitle}>Información Privada</h3>
-          {renderDetail("Veterinari@", pet.vet.name || "No asignado")}
+          {renderDetail("Veterinari@", pet.vet?.name || "No asignado")}
           {renderEmergencyContacts()}
           {pet.tag?.uniqueQrId && renderDetail("ID QR", pet.tag.uniqueQrId)}
 
