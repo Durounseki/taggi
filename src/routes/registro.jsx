@@ -3,7 +3,7 @@ import AuthForm from "../components/AuthForm";
 import { useAuth } from "../data/auth";
 import styles from "../styles/iniciar-sesion.module.css";
 
-export const Route = createFileRoute("/registrar")({
+export const Route = createFileRoute("/registro")({
   validateSearch: (search) => {
     return {
       redirect: search.redirect ? String(search.redirect) : "/perfil",

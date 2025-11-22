@@ -32,10 +32,10 @@ function RouteComponent() {
   const footerContent = (
     <>
       <p>
-        <Link to="/password-reset">¿Olvidaste tu contraseña?</Link>
+        <Link to="/restablecer-contraseña">¿Olvidaste tu contraseña?</Link>
       </p>
       <p style={{ marginTop: "0.5rem" }}>
-        ¿No tienes cuenta? <Link to="/signup">Regístrate aquí</Link>
+        ¿No tienes cuenta? <Link to="/registro">Regístrate aquí</Link>
       </p>
     </>
   );

@@ -47,6 +47,9 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
+  --header-height: 60px;
+  --bottom-nav-height: 60px;
+
   --avatar-size: 160px;
   --avatar-offset: calc(var(--avatar-size) / 2);
 }

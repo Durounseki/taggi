@@ -18,3 +18,21 @@ export const tagQueryOptions = (qrId) => ({
 export const useTag = (qrId) => {
   return useQuery(tagQueryOptions(qrId));
 };
+
+const fetchUserTags = async () => {
+  const res = await fetch("/api/tags");
+  if (!res.ok) {
+    throw new Error("Failed to fetch user tags");
+  }
+  const data = await res.json();
+  return data.tags;
+};
+
+export const userTagsQueryOptions = {
+  queryKey: ["currentUser", "tags"],
+  queryFn: fetchUserTags,
+};
+
+export const useUserTags = () => {
+  return useQuery(userTagsQueryOptions);
+};

@@ -9,7 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as RegistrarRouteImport } from './routes/registrar'
+import { Route as RegistroRouteImport } from './routes/registro'
 import { Route as ProductosRouteImport } from './routes/productos'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as IniciarSesionRouteImport } from './routes/iniciar-sesion'
@@ -24,9 +24,9 @@ import { Route as MascotasPetIdRouteImport } from './routes/mascotas/$petId'
 import { Route as PerfilMascotasIndexRouteImport } from './routes/perfil/mascotas/index'
 import { Route as PerfilMascotasNuevaRouteImport } from './routes/perfil/mascotas/nueva'
 
-const RegistrarRoute = RegistrarRouteImport.update({
-  id: '/registrar',
-  path: '/registrar',
+const RegistroRoute = RegistroRouteImport.update({
+  id: '/registro',
+  path: '/registro',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductosRoute = ProductosRouteImport.update({
@@ -102,7 +102,7 @@ export interface FileRoutesByFullPath {
   '/iniciar-sesion': typeof IniciarSesionRoute
   '/perfil': typeof PerfilRouteWithChildren
   '/productos': typeof ProductosRoute
-  '/registrar': typeof RegistrarRoute
+  '/registro': typeof RegistroRoute
   '/mascotas/$petId': typeof MascotasPetIdRoute
   '/perfil/ajustes': typeof PerfilAjustesRoute
   '/perfil/taggi': typeof PerfilTaggiRoute
@@ -117,7 +117,7 @@ export interface FileRoutesByTo {
   '/dev-buttons': typeof DevButtonsRoute
   '/iniciar-sesion': typeof IniciarSesionRoute
   '/productos': typeof ProductosRoute
-  '/registrar': typeof RegistrarRoute
+  '/registro': typeof RegistroRoute
   '/mascotas/$petId': typeof MascotasPetIdRoute
   '/perfil/ajustes': typeof PerfilAjustesRoute
   '/perfil/taggi': typeof PerfilTaggiRoute
@@ -134,7 +134,7 @@ export interface FileRoutesById {
   '/iniciar-sesion': typeof IniciarSesionRoute
   '/perfil': typeof PerfilRouteWithChildren
   '/productos': typeof ProductosRoute
-  '/registrar': typeof RegistrarRoute
+  '/registro': typeof RegistroRoute
   '/mascotas/$petId': typeof MascotasPetIdRoute
   '/perfil/ajustes': typeof PerfilAjustesRoute
   '/perfil/taggi': typeof PerfilTaggiRoute
@@ -152,7 +152,7 @@ export interface FileRouteTypes {
     | '/iniciar-sesion'
     | '/perfil'
     | '/productos'
-    | '/registrar'
+    | '/registro'
     | '/mascotas/$petId'
     | '/perfil/ajustes'
     | '/perfil/taggi'
@@ -167,7 +167,7 @@ export interface FileRouteTypes {
     | '/dev-buttons'
     | '/iniciar-sesion'
     | '/productos'
-    | '/registrar'
+    | '/registro'
     | '/mascotas/$petId'
     | '/perfil/ajustes'
     | '/perfil/taggi'
@@ -183,7 +183,7 @@ export interface FileRouteTypes {
     | '/iniciar-sesion'
     | '/perfil'
     | '/productos'
-    | '/registrar'
+    | '/registro'
     | '/mascotas/$petId'
     | '/perfil/ajustes'
     | '/perfil/taggi'
@@ -200,18 +200,18 @@ export interface RootRouteChildren {
   IniciarSesionRoute: typeof IniciarSesionRoute
   PerfilRoute: typeof PerfilRouteWithChildren
   ProductosRoute: typeof ProductosRoute
-  RegistrarRoute: typeof RegistrarRoute
+  RegistroRoute: typeof RegistroRoute
   MascotasPetIdRoute: typeof MascotasPetIdRoute
   TagsQrIdRoute: typeof TagsQrIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/registrar': {
-      id: '/registrar'
-      path: '/registrar'
-      fullPath: '/registrar'
-      preLoaderRoute: typeof RegistrarRouteImport
+    '/registro': {
+      id: '/registro'
+      path: '/registro'
+      fullPath: '/registro'
+      preLoaderRoute: typeof RegistroRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/productos': {
@@ -334,7 +334,7 @@ const rootRouteChildren: RootRouteChildren = {
   IniciarSesionRoute: IniciarSesionRoute,
   PerfilRoute: PerfilRouteWithChildren,
   ProductosRoute: ProductosRoute,
-  RegistrarRoute: RegistrarRoute,
+  RegistroRoute: RegistroRoute,
   MascotasPetIdRoute: MascotasPetIdRoute,
   TagsQrIdRoute: TagsQrIdRoute,
 }

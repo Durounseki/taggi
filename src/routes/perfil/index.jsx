@@ -17,7 +17,7 @@ function RouteComponent() {
         title="Información personal"
         description="Edita tu nombre de usuario y contacto."
       >
-        <ProfileSettings user={user} />;
+        <ProfileSettings user={user} />
       </ProfileCard>
     </div>
   );

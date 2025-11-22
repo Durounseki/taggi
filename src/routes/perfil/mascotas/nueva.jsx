@@ -129,7 +129,7 @@ function RouteComponent() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    let photoKey = "";
+    let photoKey = null;
     if (file) {
       try {
         const imageFormData = new FormData();
