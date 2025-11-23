@@ -6,7 +6,6 @@ const fetchTag = async (qrId) => {
     throw new Error("Failed to fetch tag");
   }
   const data = await res.json();
-  console.log("tagInfo:", data);
   return data;
 };
 

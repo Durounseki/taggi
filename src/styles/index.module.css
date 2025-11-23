@@ -30,6 +30,7 @@
 .heroContent h1 {
   color: var(--color-background);
   text-shadow: 1px 1px 5px #00000055;
+  margin-top: 3rem;
 }
 
 .heroContent p {

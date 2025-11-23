@@ -7,6 +7,7 @@ export const Route = createFileRoute("/registro")({
   validateSearch: (search) => {
     return {
       redirect: search.redirect ? String(search.redirect) : "/perfil",
+      qrId: search.qrId ? String(search.qrId) : undefined,
     };
   },
   component: RouteComponent,
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/registro")({
 
 function RouteComponent() {
   const { signup } = useAuth();
-  const { qrId } = Route.useSearch();
+  const { qrId, redirect } = Route.useSearch();
   const navigate = useNavigate();
 
   const signupFields = [
@@ -27,12 +28,12 @@ function RouteComponent() {
     if (qrId) {
       navigate({ to: "/perfil/mascotas/nueva", search: { qrId } });
     } else {
-      navigate({ to: "/perfil" });
+      navigate({ to: redirect || "/perfil" });
     }
   };
 
   const actionProps = {
-    mutate: (data) => signup.mutateAsync(data).then(handleSuccess),
+    mutate: (data) => signup.mutateAsync({ ...data, qrId }).then(handleSuccess),
     isPending: signup.isPending,
     isError: signup.isError,
     error: signup.error,
@@ -44,9 +45,10 @@ function RouteComponent() {
       ¿Ya tienes cuenta?{" "}
       <Link
         to="/iniciar-sesion"
-        search={
-          qrId ? { redirect: `/perfil/mascotas/nueva?qrId=${qrId}` } : undefined
-        }
+        search={{
+          qrId: qrId,
+          redirect: qrId ? `/perfil/mascotas/nueva?qrId=${qrId}` : redirect,
+        }}
       >
         Inicia Sesión aquí
       </Link>
@@ -55,7 +57,11 @@ function RouteComponent() {
 
   return (
     <main className={styles.authContainer}>
-      {qrId && <h1>¡Crea tu cuenta para activar tu Taggi!</h1>}
+      {qrId && (
+        <h1 className={styles.authHeader}>
+          ¡Crea tu cuenta para activar tu Taggi!
+        </h1>
+      )}
 
       <AuthForm
         title="Registrarse"

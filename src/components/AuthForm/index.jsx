@@ -3,7 +3,14 @@ import { useNavigate } from "@tanstack/react-router";
 import Button from "../Button";
 import styles from "./styles.module.css";
 
-function AuthForm({ title, fields, action, successRedirect, footerContent }) {
+function AuthForm({
+  title,
+  fields,
+  action,
+  qrId,
+  successRedirect,
+  footerContent,
+}) {
   const navigate = useNavigate();
   const [formData, setFormData] = useState(() => {
     const initialData = {};
@@ -23,11 +30,14 @@ function AuthForm({ title, fields, action, successRedirect, footerContent }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    action.mutate(formData, {
-      onSuccess: () => {
-        navigate({ to: successRedirect });
-      },
-    });
+    action.mutate(
+      { ...formData, qrId },
+      {
+        onSuccess: () => {
+          navigate({ to: successRedirect });
+        },
+      }
+    );
   };
 
   return (

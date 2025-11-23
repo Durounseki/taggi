@@ -27,7 +27,6 @@ function RouteComponent() {
       description: `$ ${product.price} MXN`,
     };
   });
-  console.log(slides);
   return (
     <main className="page-container">
       <section className={styles.heroSection}>

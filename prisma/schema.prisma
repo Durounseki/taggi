@@ -126,8 +126,10 @@ model Order {
   createdAt DateTime @default(now())
   total     Float?
 
-  placedBy   User   @relation(fields: [placedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
-  placedById String
+  placedBy   User?   @relation(fields: [placedById], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  placedById String?
+
+  guestEmail String?
 
   tags Tag[]
 }

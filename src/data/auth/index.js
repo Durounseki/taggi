@@ -35,11 +35,11 @@ const useSignup = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ email, password }) => {
+    mutationFn: async ({ email, password, qrId }) => {
       const res = await fetch("/api/auth/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email, password, qrId }),
       });
       if (!res.ok) {
         const errData = await res.json();
@@ -57,11 +57,11 @@ const useLogin = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ email, password }) => {
+    mutationFn: async ({ email, password, qrId }) => {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email, password, qrId }),
       });
 
       if (!res.ok) {
@@ -72,7 +72,8 @@ const useLogin = () => {
           throw new Error("Algo salio mal, intentalo de nuevo");
         }
       }
-      return await res.json();
+      const data = await res.json();
+      return data;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["auth", "currentUser"] });
@@ -92,7 +93,7 @@ const useLogout = () => {
     },
     onSuccess: () => {
       queryClient.setQueryData(["auth", "currentUser"], null);
-      navigate({ to: "/login" });
+      navigate({ to: "/iniciar-sesion" });
     },
   });
 };

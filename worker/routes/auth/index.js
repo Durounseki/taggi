@@ -7,6 +7,23 @@ import { PrismaD1 } from "@prisma/adapter-d1";
 
 const app = new Hono();
 
+async function linkTag(prisma, qrId, userId) {
+  if (!qrId) return;
+  try {
+    const tag = await prisma.tag.findUnique({ where: { uniqueQrId: qrId } });
+    if (tag && tag.status === "UNCLAIMED") {
+      await prisma.tag.update({
+        where: { uniqueQrId: qrId },
+        data: {
+          userId: userId,
+        },
+      });
+    }
+  } catch (error) {
+    console.error("Failed to link tag:", error);
+  }
+}
+
 export const authenticate = async (c, next) => {
   const token = getCookie(c, "auth_token");
   if (!token) {
@@ -116,7 +133,7 @@ app.post("/signup", async (c) => {
   try {
     const adapter = new PrismaD1(c.env.DB);
     const prisma = new PrismaClient({ adapter });
-    const { email, password } = await c.req.json();
+    const { email, password, qrId } = await c.req.json();
     const hashedPassword = await hashPassword(password);
     const user = await prisma.user.create({
       data: {
@@ -124,6 +141,25 @@ app.post("/signup", async (c) => {
         password: hashedPassword,
       },
     });
+    await linkTag(prisma, qrId, user.id);
+
+    const payload = {
+      sub: user.id,
+      role: user.role,
+      exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 7,
+    };
+
+    const secret = c.env.JWT_SECRET;
+    const token = await sign(payload, secret);
+
+    setCookie(c, "auth_token", token, {
+      path: "/",
+      httpOnly: true,
+      secure: true,
+      sameSite: "Strict",
+      maxAge: 60 * 60 * 24 * 7,
+    });
+
     return c.json({ message: "User created!", user });
   } catch (error) {
     console.error("Signup error:", error);
@@ -135,7 +171,7 @@ app.post("/login", async (c) => {
   try {
     const adapter = new PrismaD1(c.env.DB);
     const prisma = new PrismaClient({ adapter });
-    const { email, password } = await c.req.json();
+    const { email, password, qrId } = await c.req.json();
 
     const user = await prisma.user.findUnique({
       where: { email: email },
@@ -151,6 +187,7 @@ app.post("/login", async (c) => {
       return c.json({ error: "Invalid credentials" }, 401);
     }
 
+    await linkTag(prisma, qrId, user.id);
     const payload = {
       sub: user.id,
       role: user.role,

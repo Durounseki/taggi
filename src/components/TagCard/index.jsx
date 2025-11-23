@@ -14,21 +14,24 @@ function TagCard({ tag }) {
 
   return (
     <div key={tag.id} className={styles.tagCard}>
-      <div className={styles.tagImageContainer}>
-        <img src={imageSrc} alt={productName} className={styles.tagImage} />
-      </div>
+      <header className={styles.tagCardHeader}>
+        <div className={styles.tagImageContainer}>
+          <img src={imageSrc} alt={productName} className={styles.tagImage} />
+        </div>
+        <div className={styles.tagDetails}>
+          <h3 className={styles.tagId}>ID QR: {tag.uniqueQrId}</h3>
+          {tag.status === "ACTIVE" ? (
+            <p className={styles.tagStatus}>Mascota: {tag.pet.name}</p>
+          ) : (
+            <p className={styles.tagStatus}>Estado: No conectada</p>
+          )}
+        </div>
+      </header>
       <div className={styles.tagContent}>
-        <h3 className={styles.tagId}>ID QR: {tag.qrId}</h3>
-        <p className={styles.tagStatus}>
-          Estado:{" "}
-          <span style={{ color: tag.status === "ACTIVE" ? "green" : "red" }}>
-            {tag.status}
-          </span>
-        </p>
         <div className={styles.tagActions}>
           {tag.status === "ACTIVE" ? (
             <>
-              <Button variant="secondary" to={`/pet/${tag.petName}`}>
+              <Button variant="secondary" to={`/mascotas/${tag.pet.id}`}>
                 Ver Perfil
               </Button>
               <Button
@@ -39,7 +42,11 @@ function TagCard({ tag }) {
               </Button>
             </>
           ) : (
-            <Button variant="secondary" to={`/tags/${tag.qrId}`}>
+            <Button
+              variant="secondary"
+              to={`/perfil/mascotas/nueva`}
+              search={{ qrId: tag.uniqueQrId }}
+            >
               Activar Tag
             </Button>
           )}

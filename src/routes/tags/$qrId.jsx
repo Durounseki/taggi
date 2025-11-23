@@ -28,7 +28,6 @@ function RouteComponent() {
     }
 
     if (tagData.status === "ACTIVE" && tagData.petId) {
-      console.log("tagDAta:", tagData);
       navigate({ to: "/mascotas/$petId", params: { petId: tagData.petId } });
       return;
     }
@@ -41,7 +40,7 @@ function RouteComponent() {
         });
       } else {
         navigate({
-          to: "/registrar",
+          to: "/registro",
           search: { qrId: qrId },
         });
       }

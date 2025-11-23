@@ -130,8 +130,6 @@ app.post("/", authenticate, async (c) => {
     const userId = c.get("userId");
     const { tag, emergencyContacts, ...data } = await c.req.json();
 
-    console.log(userId, data.ownerId);
-    console.log(data);
     if (userId !== data.ownerId || data.vetId) {
       return c.json({ error: "No autorizado" }, 403);
     }
@@ -163,8 +161,6 @@ app.post("/", authenticate, async (c) => {
           : undefined,
     };
 
-    console.log("Registering new pet");
-
     const pet = await prisma.pet.create({
       data: petData,
     });
@@ -175,8 +171,6 @@ app.post("/", authenticate, async (c) => {
         data: { status: "ACTIVE" },
       });
     }
-
-    console.log(pet);
 
     return c.json({ pet });
   } catch (error) {

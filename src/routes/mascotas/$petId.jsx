@@ -10,7 +10,6 @@ export const Route = createFileRoute("/mascotas/$petId")({
   loader: async ({ params, context }) => {
     const { petId } = params;
     const queryClient = context.queryClient;
-    console.log(petQueryOptions(petId));
     await queryClient.ensureQueryData(petQueryOptions(petId));
     return {};
   },

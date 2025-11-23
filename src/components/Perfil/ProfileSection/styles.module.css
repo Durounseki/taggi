@@ -1,5 +1,6 @@
 .sectionContainer {
   padding: 0;
+  padding-bottom: var(--bottom-nav-height);
 }
 
 .sectionGrid {

@@ -7,6 +7,7 @@ export const Route = createFileRoute("/iniciar-sesion")({
   validateSearch: (search) => {
     return {
       redirect: search.redirect ? String(search.redirect) : "/perfil",
+      qrId: search.qrId ? String(search.qrId) : undefined,
     };
   },
   component: RouteComponent,
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/iniciar-sesion")({
 
 function RouteComponent() {
   const { login } = useAuth();
-  const { redirect } = Route.useSearch();
+  const { redirect, qrId } = Route.useSearch();
 
   const loginFields = [
     { name: "email", type: "email", placeholder: "usuario@correo.com" },
@@ -35,17 +36,26 @@ function RouteComponent() {
         <Link to="/restablecer-contraseña">¿Olvidaste tu contraseña?</Link>
       </p>
       <p style={{ marginTop: "0.5rem" }}>
-        ¿No tienes cuenta? <Link to="/registro">Regístrate aquí</Link>
+        ¿No tienes cuenta?{" "}
+        <Link to="/registro" search={{ qrId, redirect }}>
+          Regístrate aquí
+        </Link>
       </p>
     </>
   );
 
   return (
     <main className={styles.authContainer}>
+      {qrId && (
+        <h1 className={styles.authHeader}>
+          Inicia sesión para vincular tu Taggi
+        </h1>
+      )}
       <AuthForm
         title="Iniciar Sesión"
         fields={loginFields}
         action={actionProps}
+        qrId={qrId}
         successRedirect={redirect || "/perfil"}
         footerContent={footerContent}
       />

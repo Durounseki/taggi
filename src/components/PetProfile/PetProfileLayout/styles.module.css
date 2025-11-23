@@ -65,6 +65,7 @@
   position: relative;
   max-width: 800px;
   margin-inline: auto;
+  padding-bottom: var(--bottom-nav-height);
 }
 
 .infoContainer h1 {
