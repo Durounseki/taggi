@@ -5,7 +5,8 @@ const fetchProducts = async () => {
   if (!res.ok) {
     throw new Error("No se pudieron cargar los productos.");
   }
-  return res.json();
+  const data = await res.json();
+  return data.products;
 };
 
 export const productsQueryOptions = {

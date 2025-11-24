@@ -9,11 +9,32 @@ app.get("/", async (c) => {
     const adapter = new PrismaD1(c.env.DB);
     const prisma = new PrismaClient({ adapter });
     const products = await prisma.product.findMany({
+      include: {
+        _count: {
+          select: {
+            tags: {
+              where: {
+                status: "UNCLAIMED",
+                userId: null,
+                orderId: null,
+              },
+            },
+          },
+        },
+      },
       orderBy: {
         price: "asc",
       },
     });
-    return c.json(products);
+    console.log(products);
+    const productsInStock = products.map((product) => ({
+      ...product,
+      stock: product._count.tags,
+      tags: undefined,
+      _count: undefined,
+    }));
+    console.log(productsInStock);
+    return c.json({ products: productsInStock });
   } catch (error) {
     console.error("Error fetching products:", error);
     return c.json({ error: "Failed to fetch products" }, 500);

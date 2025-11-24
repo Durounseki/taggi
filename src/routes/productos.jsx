@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { productsQueryOptions, useProducts } from "../data/products/index.js";
 import ProductCard from "../components/ProductCard/index.jsx";
 import styles from "../styles/productos.module.css";
+import Button from "../components/Button/index.jsx";
 
 export const Route = createFileRoute("/productos")({
   component: RouteComponent,
@@ -18,13 +19,11 @@ function RouteComponent() {
   return (
     <main className={styles.productsPageContainer}>
       <section className={styles.productHeroSection}>
-        <div>
-          <h1>Nuestros Productos</h1>
-          <p>
-            Placas QR duraderas, seguras y diseñadas para la vida real de tu
-            mascota.
-          </p>
-        </div>
+        <h1>Nuestros Productos</h1>
+        <p>
+          Placas QR duraderas, seguras y diseñadas para la vida real de tu
+          mascota.
+        </p>
       </section>
 
       <section className={styles.productsListSection}>
@@ -37,14 +36,14 @@ function RouteComponent() {
         </div>
       </section>
       <section className={styles.clinicCtaSection}>
-        <div className={styles.ctaContent}>
-          <h3>¿Eres una Clínica o Veterinaria?</h3>
-          <p>
-            Ofrecemos precios de mayoreo y un portal de gestión para nuestros
-            socios veterinarios, refugios y tiendas.
-          </p>
-          <button className="secondary-button">Contactar a Ventas</button>
-        </div>
+        <h3>¿Eres una Clínica o Veterinaria?</h3>
+        <p>
+          Ofrecemos precios de mayoreo y un portal de gestión para nuestros
+          socios veterinarios, refugios y tiendas.
+        </p>
+        <Button variant="secondary" className={styles.ctaButton}>
+          Contactar a Ventas
+        </Button>
       </section>
     </main>
   );
