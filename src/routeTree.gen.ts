@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as RegistroRouteImport } from './routes/registro'
 import { Route as ProductosRouteImport } from './routes/productos'
 import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as PagarRouteImport } from './routes/pagar'
 import { Route as IniciarSesionRouteImport } from './routes/iniciar-sesion'
 import { Route as DevButtonsRouteImport } from './routes/dev-buttons'
 import { Route as DbRouteImport } from './routes/db'
@@ -37,6 +38,11 @@ const ProductosRoute = ProductosRouteImport.update({
 const PerfilRoute = PerfilRouteImport.update({
   id: '/perfil',
   path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PagarRoute = PagarRouteImport.update({
+  id: '/pagar',
+  path: '/pagar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IniciarSesionRoute = IniciarSesionRouteImport.update({
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/db': typeof DbRoute
   '/dev-buttons': typeof DevButtonsRoute
   '/iniciar-sesion': typeof IniciarSesionRoute
+  '/pagar': typeof PagarRoute
   '/perfil': typeof PerfilRouteWithChildren
   '/productos': typeof ProductosRoute
   '/registro': typeof RegistroRoute
@@ -116,6 +123,7 @@ export interface FileRoutesByTo {
   '/db': typeof DbRoute
   '/dev-buttons': typeof DevButtonsRoute
   '/iniciar-sesion': typeof IniciarSesionRoute
+  '/pagar': typeof PagarRoute
   '/productos': typeof ProductosRoute
   '/registro': typeof RegistroRoute
   '/mascotas/$petId': typeof MascotasPetIdRoute
@@ -132,6 +140,7 @@ export interface FileRoutesById {
   '/db': typeof DbRoute
   '/dev-buttons': typeof DevButtonsRoute
   '/iniciar-sesion': typeof IniciarSesionRoute
+  '/pagar': typeof PagarRoute
   '/perfil': typeof PerfilRouteWithChildren
   '/productos': typeof ProductosRoute
   '/registro': typeof RegistroRoute
@@ -150,6 +159,7 @@ export interface FileRouteTypes {
     | '/db'
     | '/dev-buttons'
     | '/iniciar-sesion'
+    | '/pagar'
     | '/perfil'
     | '/productos'
     | '/registro'
@@ -166,6 +176,7 @@ export interface FileRouteTypes {
     | '/db'
     | '/dev-buttons'
     | '/iniciar-sesion'
+    | '/pagar'
     | '/productos'
     | '/registro'
     | '/mascotas/$petId'
@@ -181,6 +192,7 @@ export interface FileRouteTypes {
     | '/db'
     | '/dev-buttons'
     | '/iniciar-sesion'
+    | '/pagar'
     | '/perfil'
     | '/productos'
     | '/registro'
@@ -198,6 +210,7 @@ export interface RootRouteChildren {
   DbRoute: typeof DbRoute
   DevButtonsRoute: typeof DevButtonsRoute
   IniciarSesionRoute: typeof IniciarSesionRoute
+  PagarRoute: typeof PagarRoute
   PerfilRoute: typeof PerfilRouteWithChildren
   ProductosRoute: typeof ProductosRoute
   RegistroRoute: typeof RegistroRoute
@@ -226,6 +239,13 @@ declare module '@tanstack/react-router' {
       path: '/perfil'
       fullPath: '/perfil'
       preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pagar': {
+      id: '/pagar'
+      path: '/pagar'
+      fullPath: '/pagar'
+      preLoaderRoute: typeof PagarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/iniciar-sesion': {
@@ -332,6 +352,7 @@ const rootRouteChildren: RootRouteChildren = {
   DbRoute: DbRoute,
   DevButtonsRoute: DevButtonsRoute,
   IniciarSesionRoute: IniciarSesionRoute,
+  PagarRoute: PagarRoute,
   PerfilRoute: PerfilRouteWithChildren,
   ProductosRoute: ProductosRoute,
   RegistroRoute: RegistroRoute,

@@ -111,3 +111,50 @@
     font-weight: bold;
   }
 }
+
+.cartButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  color: var(--color-text-base);
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+
+.cartIcon {
+  font-size: 1.25rem;
+}
+
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: var(--color-accent);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobileBadge {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  background-color: var(--color-accent);
+  color: white;
+  font-size: 0.6rem;
+  font-weight: bold;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -41,7 +41,7 @@ function RouteComponent() {
         </picture>
         <div className={styles.heroContent}>
           <h1>La Placa Inteligente para la Mascota que Amas</h1>
-          <Button to="/products" variant="primary" id={styles.heroButton}>
+          <Button to="/productos" variant="primary" id={styles.heroButton}>
             ¡Compra Taggi!
           </Button>
         </div>

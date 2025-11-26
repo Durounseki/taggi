@@ -110,3 +110,8 @@
   flex-direction: column;
   gap: 0.5rem;
 }
+
+.preorderMessage {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}

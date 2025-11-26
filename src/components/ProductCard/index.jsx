@@ -3,16 +3,31 @@ import ProgressiveImage from "../ProgressiveImage";
 import styles from "./styles.module.css";
 import Button from "../Button";
 import { FaPlus, FaMinus } from "react-icons/fa";
+import { useCart } from "../../context/Cart";
 
 function ProductCard({ product }) {
-  const { name, description, price, imageKey, stock } = product;
-  const [quantity, setQuantity] = useState(stock > 0 ? 1 : 0);
-  console.log(product);
-  useEffect(() => {
-    setQuantity(stock > 0 ? 1 : 0);
-  }, [stock]);
+  const { addToCart, cartItems } = useCart();
+  const { id, name, description, price, imageKey, stock } = product;
 
-  const getLimit = () => (stock > 0 ? stock : 10);
+  const cartItem = cartItems.find(
+    (item) => item.product.id === id && item.orderType === "STANDARD"
+  );
+  const quantityInCart = cartItem ? cartItem.quantity : 0;
+  const availableToBuy = Math.max(0, stock - quantityInCart);
+  const isPreorder = stock <= 0;
+  const limit = isPreorder ? 10 : availableToBuy;
+
+  const [quantity, setQuantity] = useState(1);
+
+  useEffect(() => {
+    if (!isPreorder && limit === 0) {
+      setQuantity(0);
+    } else if (quantity > limit) {
+      setQuantity(limit);
+    } else if (quantity === 0 && limit > 0) {
+      setQuantity(1);
+    }
+  }, [limit, isPreorder, quantity]);
 
   const handleDecrement = () => {
     setQuantity((prev) => {
@@ -23,7 +38,6 @@ function ProductCard({ product }) {
   };
 
   const handleIncrement = () => {
-    const limit = getLimit();
     setQuantity((prev) => {
       const current = prev === "" ? 0 : parseInt(prev);
       if (current < limit) return current + 1;
@@ -45,13 +59,22 @@ function ProductCard({ product }) {
 
   const handleBlur = () => {
     let num = parseInt(quantity);
-    const limit = getLimit();
     if (isNaN(num) || num < 1) {
       setQuantity(1);
     } else if (num > limit) {
       setQuantity(limit);
     }
   };
+
+  const handleBuy = () => {
+    if (quantity > 0) {
+      const orderType = isPreorder ? "PREORDER" : "STANDARD";
+      addToCart(product, quantity, orderType);
+      setQuantity(1);
+    }
+  };
+
+  const isOutOfStockForUser = !isPreorder && limit === 0;
 
   return (
     <div className={styles.productCard}>
@@ -69,13 +92,22 @@ function ProductCard({ product }) {
         <div className={styles.productCardDetails}>
           <div className={styles.productCardPrice}>${price.toFixed(2)} MXN</div>
           <div className={styles.productStock}>
-            <>
-              <span>{stock > 0 ? "EN TIENDA" : "AGOTADO"}</span>
-              <span>{stock}</span>
-            </>
+            {isPreorder ? (
+              <span>SOBRE PEDIDO</span>
+            ) : (
+              <>
+                <span>EN TIENDA</span>
+                <span>{availableToBuy}</span>
+              </>
+            )}
           </div>
         </div>
         <div className={styles.productCardActions}>
+          {isPreorder && (
+            <p className={styles.preorderMessage}>
+              Este producto se enviará cuando esté disponible.
+            </p>
+          )}
           <div className={styles.productQuantitySelect}>
             <button
               type="button"
@@ -97,14 +129,19 @@ function ProductCard({ product }) {
             <button
               type="button"
               onClick={handleIncrement}
-              disabled={stock > 0 && quantity >= stock}
+              disabled={quantity >= limit}
               className={styles.plusButton}
             >
               <FaPlus />
             </button>
           </div>
-          <Button className={styles.productCardButton}>
-            {stock > 0 ? "Comprar" : "Reservar"}
+          <Button
+            className={styles.productCardButton}
+            onClick={handleBuy}
+            disabled={quantity < 1 || isOutOfStockForUser}
+            variant={isPreorder ? "secondary" : "primary"}
+          >
+            {isPreorder ? "Reservar" : "Agregar"}
           </Button>
         </div>
       </div>

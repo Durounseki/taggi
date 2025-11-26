@@ -20,12 +20,12 @@ model User {
   clinic   Clinic? @relation(fields: [clinicId], references: [id], onDelete: SetNull, onUpdate: Cascade)
   clinicId String?
 
-  petsOwned    Pet[]        @relation("PetOwner")
-  petsVetted   Pet[]        @relation("PetVet")
+  petsOwned    Pet[]   @relation("PetOwner")
+  petsVetted   Pet[]   @relation("PetVet")
   ordersPlaced Order[]
-  tags Tag[] 
+  tags         Tag[]
 
-  resetTokens  ResetToken[]
+  resetTokens ResetToken[]
 }
 
 model ResetToken {
@@ -66,7 +66,7 @@ model Pet {
   owner   User   @relation("PetOwner", fields: [ownerId], references: [id], onDelete: Cascade, onUpdate: Cascade)
   ownerId String
 
-  vet   User?  @relation("PetVet", fields: [vetId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  vet   User?   @relation("PetVet", fields: [vetId], references: [id], onDelete: SetNull, onUpdate: Cascade)
   vetId String?
 
   clinic   Clinic? @relation(fields: [clinicId], references: [id], onDelete: SetNull, onUpdate: Cascade)
@@ -79,12 +79,12 @@ model Pet {
 }
 
 model EmergencyContact {
-  id String @id @default(cuid())
-  name String
-  phone String
+  id       String  @id @default(cuid())
+  name     String
+  phone    String
   relation String?
-  pet Pet @relation(fields: [petId], references: [id], onDelete: Cascade)
-  petId String
+  pet      Pet     @relation(fields: [petId], references: [id], onDelete: Cascade)
+  petId    String
 
   @@index([petId])
 }
@@ -108,23 +108,36 @@ model Tag {
   uniqueQrId String @unique
   status     String @default("UNCLAIMED")
 
-  pet   Pet?   @relation(fields: [petId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  pet   Pet?    @relation(fields: [petId], references: [id], onDelete: SetNull, onUpdate: Cascade)
   petId String? @unique
 
   order   Order?  @relation(fields: [orderId], references: [id], onDelete: SetNull, onUpdate: Cascade)
   orderId String?
 
-  user User? @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull, onUpdate: Cascade)
   userId String?
 
-  product Product? @relation(fields: [productId], references: [id])
+  product   Product? @relation(fields: [productId], references: [id])
   productId String?
 }
 
 model Order {
   id        String   @id @default(cuid())
   createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
   total     Float?
+
+  status        String    @default("PENDING")
+  paymentMethod String    @default("CARD")
+  paymentRef    String?
+  expiresAt     DateTime?
+
+  shippingName    String @default("")
+  shippingAddress String @default("")
+  shippingCity    String @default("")
+  shippingState   String @default("")
+  shippingZip     String @default("")
+  shippingPhone   String @default("")
 
   placedBy   User?   @relation(fields: [placedById], references: [id], onDelete: SetNull, onUpdate: Cascade)
   placedById String?
@@ -142,5 +155,5 @@ model Product {
   imageKey    String?
   sku         String  @unique
   isAvailable Boolean @default(true)
-  tags Tag[]
+  tags        Tag[]
 }

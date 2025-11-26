@@ -2,10 +2,20 @@ import { Link } from "@tanstack/react-router";
 import logo from "../../assets/Logo.svg";
 import styles from "./styles.module.css";
 import { useAuth } from "../../data/auth";
-import { FaPaw, FaUser, FaUserPlus, FaSignOutAlt, FaTag } from "react-icons/fa";
+import {
+  FaPaw,
+  FaUser,
+  FaUserPlus,
+  FaSignOutAlt,
+  FaTag,
+  FaShoppingCart,
+} from "react-icons/fa";
+import { useCart } from "../../context/Cart";
+import CartModal from "../CartModal";
 
 function Header() {
   const { user, logout } = useAuth();
+  const { setIsCartOpen, cartCount } = useCart();
 
   const handleLogout = (e) => {
     e.preventDefault();
@@ -39,9 +49,20 @@ function Header() {
                 </button>
               </>
             )}
+            <button
+              className={styles.cartButton}
+              onClick={() => setIsCartOpen(true)}
+            >
+              <FaShoppingCart className={styles.cartIcon} />
+              {cartCount > 0 && (
+                <span className={styles.badge}>{cartCount}</span>
+              )}
+            </button>
           </div>
         </nav>
       </header>
+
+      <CartModal />
 
       <nav className={styles.mobileBottomNav}>
         <Link
@@ -61,6 +82,19 @@ function Header() {
           <FaTag className={styles.icon} />
           <span>Productos</span>
         </Link>
+
+        <button
+          className={styles.mobileLink}
+          onClick={() => setIsCartOpen(true)}
+        >
+          <div style={{ position: "relative" }}>
+            <FaShoppingCart className={styles.icon} />
+            {cartCount > 0 && (
+              <span className={styles.mobileBadge}>{cartCount}</span>
+            )}
+          </div>
+          <span>Carrito</span>
+        </button>
 
         {!user ? (
           <Link
