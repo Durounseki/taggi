@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { productsQueryOptions, useProducts } from "../data/products/index.js";
 import ProductCard from "../components/ProductCard/index.jsx";
 import styles from "../styles/productos.module.css";
@@ -41,9 +41,11 @@ function RouteComponent() {
           Ofrecemos precios de mayoreo y un portal de gestión para nuestros
           socios veterinarios, refugios y tiendas.
         </p>
-        <Button variant="secondary" className={styles.ctaButton}>
-          Contactar a Ventas
-        </Button>
+        <Link to="/contacto">
+          <Button variant="secondary" className={styles.ctaButton}>
+            Contactar a Ventas
+          </Button>
+        </Link>
       </section>
     </main>
   );

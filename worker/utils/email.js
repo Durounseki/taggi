@@ -28,11 +28,8 @@ export const sendOrderConfirmation = async (
   const isTransfer = paymentMethod === "TRANSFER";
   const isCodi = paymentMethod === "CODI";
   const isPending = isTransfer || isCodi;
-  console.log("alocated tags", allocatedTags);
   const activeTags = allocatedTags.filter((t) => t.status === "UNCLAIMED");
   const preorderTags = allocatedTags.filter((t) => t.status === "PREORDER");
-  console.log("active tags", activeTags);
-  console.log("preorderTags", preorderTags);
 
   const activeItems = groupItems(activeTags);
   const preorderItems = groupItems(preorderTags);
@@ -171,8 +168,6 @@ export const sendOrderConfirmation = async (
     </html>
   `;
 
-  console.log(itemsHtml);
-
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -197,5 +192,153 @@ export const sendOrderConfirmation = async (
     }
   } catch (error) {
     console.error("Network Error sending email:", error);
+  }
+};
+
+export const sendContactEmail = async (
+  name,
+  userEmail,
+  message,
+  resendApiKey,
+  senderEmail,
+  supportEmail
+) => {
+  const subject = `Nuevo mensaje de contacto: ${name}`;
+
+  const emailHtml = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f9fafb; border-radius: 8px; }
+        .header { margin-bottom: 20px; border-bottom: 2px solid #3b82f6; padding-bottom: 10px; }
+        .field { margin-bottom: 16px; }
+        .label { font-weight: bold; color: #4b5563; font-size: 0.9em; text-transform: uppercase; }
+        .value { background: white; padding: 12px; border-radius: 4px; border: 1px solid #e5e7eb; margin-top: 4px; }
+        .footer { font-size: 12px; color: #666; margin-top: 30px; text-align: center; }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="header">
+          <h2 style="margin:0; color: #1f2937;">Nuevo Mensaje de Contacto</h2>
+        </div>
+
+        <div class="field">
+          <div class="label">Nombre</div>
+          <div class="value"><strong>${name}</strong></div>
+        </div>
+
+        <div class="field">
+          <div class="label">Correo Electrónico</div>
+          <div class="value"><a href="mailto:${userEmail}">${userEmail}</a></div>
+        </div>
+
+        <div class="field">
+          <div class="label">Mensaje</div>
+          <div class="value" style="white-space: pre-wrap;">${message}</div>
+        </div>
+
+        <div class="footer">
+          <p>Este mensaje fue enviado desde el formulario de contacto de Taggi.</p>
+        </div>
+      </div>
+    </body>
+    </html>
+  `;
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${resendApiKey}`,
+      },
+      body: JSON.stringify({
+        from: senderEmail,
+        to: supportEmail,
+        reply_to: userEmail,
+        subject: subject,
+        html: emailHtml,
+      }),
+    });
+
+    if (!res.ok) {
+      const errorData = await res.json();
+      console.error("Resend API Error:", errorData);
+      throw new Error("Failed to send email via Resend");
+    }
+  } catch (error) {
+    console.error("Network Error sending contact email:", error);
+    throw error;
+  }
+};
+
+export const sendResetEmail = async (
+  senderEmail,
+  userEmail,
+  resetLink,
+  resendApiKey
+) => {
+  const emailHtml = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.5; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .button { background-color: #2563eb; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block; font-weight: bold; }
+        .footer { font-size: 12px; color: #666; text-align: center; margin-top: 40px; }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 24px;">
+          <h1 style="color: #2563eb; margin: 0;">Taggi</h1>
+        </div>
+
+        <p>Hola,</p>
+        <p>Hemos recibido una solicitud para restablecer la contraseña de tu cuenta en Taggi.</p>
+        
+        <div style="text-align: center; margin: 30px 0;">
+          <a href="${resetLink}" class="button" style="color: #ffffff;">Restablecer Contraseña</a>
+        </div>
+
+        <p>Este enlace expirará en <strong>1 hora</strong>.</p>
+        <p style="color: #666; font-size: 0.9em;">Si no solicitaste este cambio, puedes ignorar este correo y tu contraseña permanecerá igual.</p>
+
+        <div class="footer">
+          <p>&copy; ${new Date().getFullYear()} Taggi Pet ID. Todos los derechos reservados.</p>
+        </div>
+      </div>
+    </body>
+    </html>
+  `;
+
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${resendApiKey}`,
+      },
+      body: JSON.stringify({
+        from: senderEmail,
+        to: userEmail,
+        subject: "Restablecer Contraseña",
+        html: emailHtml,
+      }),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      console.error("Error sending reset link:", JSON.stringify(errorData));
+      throw new Error("Failed to send reset email");
+    }
+  } catch (error) {
+    console.error("Failed to send email:", error);
   }
 };

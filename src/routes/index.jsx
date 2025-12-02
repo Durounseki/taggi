@@ -2,9 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import heroImgWide from "../assets/chato2.jpg";
 import heroImgNarrow from "../assets/chato.jpg";
+
+import step1Img from "../assets/taggi_step01.png";
+import step2Img from "../assets/taggi_step03.png";
+import step3Img from "../assets/taggi_step06.png";
+
 import styles from "../styles/index.module.css";
 import Button from "../components/Button";
 import Carousel from "../components/Carousell";
+import WhyTaggi from "../components/WhyTaggi";
 import { productsQueryOptions, useProducts } from "../data/products";
 import { FaChevronRight } from "react-icons/fa";
 
@@ -27,6 +33,7 @@ function RouteComponent() {
       description: `$ ${product.price} MXN`,
     };
   });
+
   return (
     <main className="page-container">
       <section className={styles.heroSection}>
@@ -46,6 +53,7 @@ function RouteComponent() {
           </Button>
         </div>
       </section>
+
       <section className={styles.featuredProducts}>
         <div className={styles.featuredProductsHeader}>
           <h2>Elige tu Taggi</h2>
@@ -55,73 +63,82 @@ function RouteComponent() {
         </div>
         {slides?.length > 0 && <Carousel slides={slides}></Carousel>}
       </section>
-      <section className={styles.benefitsSection}>
-        <h2>¿Por Qué Taggi?</h2>
-        <div className={styles.benefitsGrid}>
-          <div className={styles.benefitCard}>
-            <h3>Perfil Centralizado</h3>
-            <p>
-              Toda la información de tu mascota en un solo lugar: vacunas,
-              historial médico y contactos de emergencia.
-            </p>
-          </div>
-          <div className={styles.benefitCard}>
-            <h3>Notificaciones Instantáneas</h3>
-            <p>
-              Recibe una alerta en el momento en que alguien escanee el código
-              QR de tu mascota perdida.
-            </p>
-          </div>
-          <div className={styles.benefitCard}>
-            <h3>Control de Privacidad</h3>
-            <p>
-              Tú decides qué información es pública. Activa el "Modo Perdido"
-              para mostrar tu teléfono solo cuando sea necesario.
-            </p>
-          </div>
-        </div>
-      </section>
-      <section className="how-it-works-section">
-        <h2>¿Cómo Funciona?</h2>
-        <div className="steps-container">
-          <div className="step-card">
-            <span>1</span>
-            <h3>Elige tu Taggi</h3>
-            <p>Compra una de nuestras placas QR duraderas y con estilo.</p>
-          </div>
-          <div className="step-card">
-            <span>2</span>
-            <h3>Activa el Perfil</h3>
-            <p>
-              Escanea el QR para crear la cuenta de tu mascota y añadir su
-              información.
-            </p>
-          </div>
-          <div className="step-card">
-            <span>3</span>
-            <h3>Vive Tranquilo</h3>
-            <p>
-              Tu mascota está protegida. Si se pierde, quien la encuentre puede
-              contactarte al instante.
-            </p>
-          </div>
-        </div>
-      </section>
-      <section className="about-us-section">
-        <h2>Sobre Nosotros</h2>
-        <p>
-          Somos un equipo de dueños de mascotas y veterinarios con una misión
-          simple: usar la tecnología para mantener seguras a nuestras familias
-          de cuatro patas. Taggi nació en México, pensando en las necesidades de
-          nuestras mascotas.
+
+      <WhyTaggi />
+
+      <section className={styles.howItWorksSection} id="como-funciona">
+        <h2>Protección en 3 Pasos</h2>
+        <p className={styles.sectionSubtitle}>
+          Nuestra misión es simple: usar tecnología para mantener segura a tu
+          familia de cuatro patas.
         </p>
+
+        <div className={styles.stepsWrapper}>
+          <div className={styles.stepRow}>
+            <div className={styles.stepContent}>
+              <span className={styles.stepNumber}>01</span>
+              <h3>Elige y Personaliza</h3>
+              <p>
+                Selecciona tu diseño favorito. Al recibirlo, escanea el QR para
+                activar la placa y crear el perfil de tu mascota con su foto y
+                sus datos básicos.
+              </p>
+            </div>
+            <div className={styles.stepImageContainer}>
+              <img
+                src={step1Img}
+                alt="Taggi tag design"
+                className={styles.stepImage}
+              />
+            </div>
+          </div>
+
+          <div className={styles.stepRowReverse}>
+            <div className={styles.stepContent}>
+              <span className={styles.stepNumber}>02</span>
+              <h3>Privacidad Primero</h3>
+              <p>
+                En el día a día, el perfil de tu mascota es privado. Si alguien
+                curioso escanea la placa, verá la foto y datos de tu mascota,
+                pero tu número de teléfono permanecerá oculto.
+              </p>
+            </div>
+            <div className={styles.stepImageContainer}>
+              <img
+                src={step2Img}
+                alt="Pet profile in safe mode"
+                className={styles.stepImage}
+              />
+            </div>
+          </div>
+
+          <div className={styles.stepRow}>
+            <div className={styles.stepContent}>
+              <span className={styles.stepNumber}>03</span>
+              <h3>Modo Perdido</h3>
+              <p>
+                Si tu mascota se pierde, activa la alerta en la app. El perfil
+                cambiará automáticamente para mostrar botones de contacto
+                directo a quien escanee la placa.
+              </p>
+            </div>
+            <div className={styles.stepImageContainer}>
+              <img
+                src={step3Img}
+                alt="Pet profile in lost mode"
+                className={styles.stepImage}
+              />
+            </div>
+          </div>
+        </div>
       </section>
-      <section className="cta-section">
+
+      <section className={styles.ctaSection}>
         <h2>¿Listo para darle la mejor protección?</h2>
         <p>
           Elige la placa Taggi que va con el estilo de tu mascota hoy mismo.
         </p>
-        <Link to="/products" className="cta-button">
+        <Link to="/products" className={styles.ctaButton}>
           Comprar Taggi
         </Link>
       </section>

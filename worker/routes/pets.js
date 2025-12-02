@@ -104,7 +104,7 @@ app.get("/:petId", authorize, async (c) => {
     }
     const publicData = {
       name: pet.name,
-      photoKey: pet.photo,
+      photoKey: pet.photoKey,
       description: pet.description,
       species: pet.species,
       breed: pet.breed,
@@ -112,7 +112,7 @@ app.get("/:petId", authorize, async (c) => {
       gender: pet.gender,
       color: pet.color,
       isLost: pet.isLost,
-      ownerContact: pet.isLost ? pet.owner.phone : null,
+      emergencyContacts: pet.isLost ? pet.emergencyContacts : null,
       ownerId: pet.owner.id,
       vetId: pet.vetId,
     };

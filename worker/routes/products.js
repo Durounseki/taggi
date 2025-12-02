@@ -26,14 +26,12 @@ app.get("/", async (c) => {
         price: "asc",
       },
     });
-    console.log(products);
     const productsInStock = products.map((product) => ({
       ...product,
       stock: product._count.tags,
       tags: undefined,
       _count: undefined,
     }));
-    console.log(productsInStock);
     return c.json({ products: productsInStock });
   } catch (error) {
     console.error("Error fetching products:", error);

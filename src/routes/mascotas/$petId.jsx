@@ -33,10 +33,12 @@ function RouteComponent() {
   const currentUserId = user?.id;
   const isOwner = pet.ownerId === currentUserId;
 
+  console.log(pet);
+
   return (
     <PetProfileLayout pet={pet}>
       <PetDetails pet={pet} isOwner={isOwner} />
-      {!isOwner && (
+      {!isOwner && pet.isLost && (
         <div style={{ textAlign: "center", marginTop: "2rem" }}>
           <Button
             variant="destructive"

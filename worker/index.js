@@ -7,6 +7,7 @@ import productRoutes from "./routes/products.js";
 import dbRoutes from "./utils/seed.js";
 import tagRoutes from "./routes/tags.js";
 import orderRoutes from "./routes/orders.js";
+import contactRoutes from "./routes/contact.js";
 
 const app = new Hono();
 
@@ -18,5 +19,6 @@ app.route("/api/products", productRoutes);
 app.route("/api/db", dbRoutes);
 app.route("/api/tags", tagRoutes);
 app.route("/api/orders", orderRoutes);
+app.route("/api/contact", contactRoutes);
 
 export default app;

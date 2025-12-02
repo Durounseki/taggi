@@ -9,13 +9,20 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TerminosRouteImport } from './routes/terminos'
+import { Route as RestablecerContraseChar241aRouteImport } from './routes/restablecer-contraseña'
 import { Route as RegistroRouteImport } from './routes/registro'
 import { Route as ProductosRouteImport } from './routes/productos'
+import { Route as PrivacidadRouteImport } from './routes/privacidad'
+import { Route as PreguntasFrecuentesRouteImport } from './routes/preguntas-frecuentes'
 import { Route as PerfilRouteImport } from './routes/perfil'
 import { Route as PagarRouteImport } from './routes/pagar'
 import { Route as IniciarSesionRouteImport } from './routes/iniciar-sesion'
 import { Route as DevButtonsRouteImport } from './routes/dev-buttons'
 import { Route as DbRouteImport } from './routes/db'
+import { Route as CookiesRouteImport } from './routes/cookies'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as ConfirmarNuevaContraseChar241aRouteImport } from './routes/confirmar-nueva-contraseña'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PerfilIndexRouteImport } from './routes/perfil/index'
 import { Route as TagsQrIdRouteImport } from './routes/tags/$qrId'
@@ -25,6 +32,17 @@ import { Route as MascotasPetIdRouteImport } from './routes/mascotas/$petId'
 import { Route as PerfilMascotasIndexRouteImport } from './routes/perfil/mascotas/index'
 import { Route as PerfilMascotasNuevaRouteImport } from './routes/perfil/mascotas/nueva'
 
+const TerminosRoute = TerminosRouteImport.update({
+  id: '/terminos',
+  path: '/terminos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RestablecerContraseChar241aRoute =
+  RestablecerContraseChar241aRouteImport.update({
+    id: '/restablecer-contraseña',
+    path: '/restablecer-contraseña',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const RegistroRoute = RegistroRouteImport.update({
   id: '/registro',
   path: '/registro',
@@ -33,6 +51,16 @@ const RegistroRoute = RegistroRouteImport.update({
 const ProductosRoute = ProductosRouteImport.update({
   id: '/productos',
   path: '/productos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadRoute = PrivacidadRouteImport.update({
+  id: '/privacidad',
+  path: '/privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreguntasFrecuentesRoute = PreguntasFrecuentesRouteImport.update({
+  id: '/preguntas-frecuentes',
+  path: '/preguntas-frecuentes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PerfilRoute = PerfilRouteImport.update({
@@ -60,6 +88,22 @@ const DbRoute = DbRouteImport.update({
   path: '/db',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfirmarNuevaContraseChar241aRoute =
+  ConfirmarNuevaContraseChar241aRouteImport.update({
+    id: '/confirmar-nueva-contraseña',
+    path: '/confirmar-nueva-contraseña',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -103,13 +147,20 @@ const PerfilMascotasNuevaRoute = PerfilMascotasNuevaRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/confirmar-nueva-contraseña': typeof ConfirmarNuevaContraseChar241aRoute
+  '/contacto': typeof ContactoRoute
+  '/cookies': typeof CookiesRoute
   '/db': typeof DbRoute
   '/dev-buttons': typeof DevButtonsRoute
   '/iniciar-sesion': typeof IniciarSesionRoute
   '/pagar': typeof PagarRoute
   '/perfil': typeof PerfilRouteWithChildren
+  '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/privacidad': typeof PrivacidadRoute
   '/productos': typeof ProductosRoute
   '/registro': typeof RegistroRoute
+  '/restablecer-contraseña': typeof RestablecerContraseChar241aRoute
+  '/terminos': typeof TerminosRoute
   '/mascotas/$petId': typeof MascotasPetIdRoute
   '/perfil/ajustes': typeof PerfilAjustesRoute
   '/perfil/taggi': typeof PerfilTaggiRoute
@@ -120,12 +171,19 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/confirmar-nueva-contraseña': typeof ConfirmarNuevaContraseChar241aRoute
+  '/contacto': typeof ContactoRoute
+  '/cookies': typeof CookiesRoute
   '/db': typeof DbRoute
   '/dev-buttons': typeof DevButtonsRoute
   '/iniciar-sesion': typeof IniciarSesionRoute
   '/pagar': typeof PagarRoute
+  '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/privacidad': typeof PrivacidadRoute
   '/productos': typeof ProductosRoute
   '/registro': typeof RegistroRoute
+  '/restablecer-contraseña': typeof RestablecerContraseChar241aRoute
+  '/terminos': typeof TerminosRoute
   '/mascotas/$petId': typeof MascotasPetIdRoute
   '/perfil/ajustes': typeof PerfilAjustesRoute
   '/perfil/taggi': typeof PerfilTaggiRoute
@@ -137,13 +195,20 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/confirmar-nueva-contraseña': typeof ConfirmarNuevaContraseChar241aRoute
+  '/contacto': typeof ContactoRoute
+  '/cookies': typeof CookiesRoute
   '/db': typeof DbRoute
   '/dev-buttons': typeof DevButtonsRoute
   '/iniciar-sesion': typeof IniciarSesionRoute
   '/pagar': typeof PagarRoute
   '/perfil': typeof PerfilRouteWithChildren
+  '/preguntas-frecuentes': typeof PreguntasFrecuentesRoute
+  '/privacidad': typeof PrivacidadRoute
   '/productos': typeof ProductosRoute
   '/registro': typeof RegistroRoute
+  '/restablecer-contraseña': typeof RestablecerContraseChar241aRoute
+  '/terminos': typeof TerminosRoute
   '/mascotas/$petId': typeof MascotasPetIdRoute
   '/perfil/ajustes': typeof PerfilAjustesRoute
   '/perfil/taggi': typeof PerfilTaggiRoute
@@ -156,13 +221,20 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/confirmar-nueva-contraseña'
+    | '/contacto'
+    | '/cookies'
     | '/db'
     | '/dev-buttons'
     | '/iniciar-sesion'
     | '/pagar'
     | '/perfil'
+    | '/preguntas-frecuentes'
+    | '/privacidad'
     | '/productos'
     | '/registro'
+    | '/restablecer-contraseña'
+    | '/terminos'
     | '/mascotas/$petId'
     | '/perfil/ajustes'
     | '/perfil/taggi'
@@ -173,12 +245,19 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/confirmar-nueva-contraseña'
+    | '/contacto'
+    | '/cookies'
     | '/db'
     | '/dev-buttons'
     | '/iniciar-sesion'
     | '/pagar'
+    | '/preguntas-frecuentes'
+    | '/privacidad'
     | '/productos'
     | '/registro'
+    | '/restablecer-contraseña'
+    | '/terminos'
     | '/mascotas/$petId'
     | '/perfil/ajustes'
     | '/perfil/taggi'
@@ -189,13 +268,20 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/confirmar-nueva-contraseña'
+    | '/contacto'
+    | '/cookies'
     | '/db'
     | '/dev-buttons'
     | '/iniciar-sesion'
     | '/pagar'
     | '/perfil'
+    | '/preguntas-frecuentes'
+    | '/privacidad'
     | '/productos'
     | '/registro'
+    | '/restablecer-contraseña'
+    | '/terminos'
     | '/mascotas/$petId'
     | '/perfil/ajustes'
     | '/perfil/taggi'
@@ -207,19 +293,40 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConfirmarNuevaContraseChar241aRoute: typeof ConfirmarNuevaContraseChar241aRoute
+  ContactoRoute: typeof ContactoRoute
+  CookiesRoute: typeof CookiesRoute
   DbRoute: typeof DbRoute
   DevButtonsRoute: typeof DevButtonsRoute
   IniciarSesionRoute: typeof IniciarSesionRoute
   PagarRoute: typeof PagarRoute
   PerfilRoute: typeof PerfilRouteWithChildren
+  PreguntasFrecuentesRoute: typeof PreguntasFrecuentesRoute
+  PrivacidadRoute: typeof PrivacidadRoute
   ProductosRoute: typeof ProductosRoute
   RegistroRoute: typeof RegistroRoute
+  RestablecerContraseChar241aRoute: typeof RestablecerContraseChar241aRoute
+  TerminosRoute: typeof TerminosRoute
   MascotasPetIdRoute: typeof MascotasPetIdRoute
   TagsQrIdRoute: typeof TagsQrIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/terminos': {
+      id: '/terminos'
+      path: '/terminos'
+      fullPath: '/terminos'
+      preLoaderRoute: typeof TerminosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/restablecer-contraseña': {
+      id: '/restablecer-contraseña'
+      path: '/restablecer-contraseña'
+      fullPath: '/restablecer-contraseña'
+      preLoaderRoute: typeof RestablecerContraseChar241aRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/registro': {
       id: '/registro'
       path: '/registro'
@@ -232,6 +339,20 @@ declare module '@tanstack/react-router' {
       path: '/productos'
       fullPath: '/productos'
       preLoaderRoute: typeof ProductosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidad': {
+      id: '/privacidad'
+      path: '/privacidad'
+      fullPath: '/privacidad'
+      preLoaderRoute: typeof PrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/preguntas-frecuentes': {
+      id: '/preguntas-frecuentes'
+      path: '/preguntas-frecuentes'
+      fullPath: '/preguntas-frecuentes'
+      preLoaderRoute: typeof PreguntasFrecuentesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/perfil': {
@@ -267,6 +388,27 @@ declare module '@tanstack/react-router' {
       path: '/db'
       fullPath: '/db'
       preLoaderRoute: typeof DbRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confirmar-nueva-contraseña': {
+      id: '/confirmar-nueva-contraseña'
+      path: '/confirmar-nueva-contraseña'
+      fullPath: '/confirmar-nueva-contraseña'
+      preLoaderRoute: typeof ConfirmarNuevaContraseChar241aRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -349,13 +491,20 @@ const PerfilRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConfirmarNuevaContraseChar241aRoute: ConfirmarNuevaContraseChar241aRoute,
+  ContactoRoute: ContactoRoute,
+  CookiesRoute: CookiesRoute,
   DbRoute: DbRoute,
   DevButtonsRoute: DevButtonsRoute,
   IniciarSesionRoute: IniciarSesionRoute,
   PagarRoute: PagarRoute,
   PerfilRoute: PerfilRouteWithChildren,
+  PreguntasFrecuentesRoute: PreguntasFrecuentesRoute,
+  PrivacidadRoute: PrivacidadRoute,
   ProductosRoute: ProductosRoute,
   RegistroRoute: RegistroRoute,
+  RestablecerContraseChar241aRoute: RestablecerContraseChar241aRoute,
+  TerminosRoute: TerminosRoute,
   MascotasPetIdRoute: MascotasPetIdRoute,
   TagsQrIdRoute: TagsQrIdRoute,
 }

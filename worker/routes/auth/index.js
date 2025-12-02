@@ -4,6 +4,7 @@ import { getCookie, setCookie, deleteCookie } from "hono/cookie";
 import { hashPassword, verifyPassword } from "./crypto.js";
 import { PrismaClient } from "@prisma/client";
 import { PrismaD1 } from "@prisma/adapter-d1";
+import { sendResetEmail } from "../../utils/email.js";
 
 const app = new Hono();
 
@@ -64,39 +65,6 @@ export const authorize = async (c, next) => {
   } catch (error) {
     console.war(`User only has view permissions: ${error}`);
     return next();
-  }
-};
-
-const sendResetEmail = async (sender, receiver, resetLink, resendApiKey) => {
-  const emailHtml = `
-    <h1>Restablecer tu Contraseña</h1>
-    <p>Haz clic en el siguiente enlace para restablecer tu contraseña:</p>
-    <a href="${resetLink}">Restablecer Contraseña</a>
-    <p>Este enlace expirará en 1 hora.</p>
-    <p>Si no solicitaste esto, por favor ignora este correo.</p>
-  `;
-
-  try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${resendApiKey}`,
-      },
-      body: JSON.stringify({
-        from: sender,
-        to: receiver,
-        subject: "Restablecer Contraseña",
-        html: emailHtml,
-      }),
-    });
-
-    if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error({ message: "Error sending reset link:", errorData });
-    }
-  } catch (error) {
-    console.error("Failed to send email:", error.errorData);
   }
 };
 

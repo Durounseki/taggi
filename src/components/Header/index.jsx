@@ -35,6 +35,9 @@ function Header() {
             <Link to="/productos" activeProps={{ className: styles.active }}>
               Productos
             </Link>
+            <Link to="/contacto" activeProps={{ className: styles.active }}>
+              Contacto
+            </Link>
             {!user ? (
               <Link to="/registro" activeProps={{ className: styles.active }}>
                 Registrarse

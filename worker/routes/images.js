@@ -5,7 +5,6 @@ app.post("/", async (c) => {
   try {
     const data = await c.req.parseBody();
     const image = data.image;
-    console.log(image);
     const bucket = c.env.BUCKET;
 
     if (!image || image.length === 0) {
@@ -93,7 +92,6 @@ app.get("/:key", async (c) => {
 
 async function fetchOriginal(c, key) {
   try {
-    console.log(key);
     const file = await c.env.BUCKET.get(key);
     if (!file) {
       console.error("File not found");

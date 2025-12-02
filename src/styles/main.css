@@ -54,6 +54,10 @@
   --avatar-offset: calc(var(--avatar-size) / 2);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: var(--font-primary);
   color: var(--color-text-base);
